@@ -1,0 +1,80 @@
+# Tinta — aplikasi catatan pribadi
+
+Tinta adalah aplikasi catatan tulisan tangan buatanmu sendiri: buku catatan, papan tak terbatas, pena peka tekanan, stabilo, laso, bentuk otomatis, catatan tempel, ekspor PNG/PDF, dan bisa dibuka **tanpa internet**.
+
+## Isi folder
+
+| File | Gunanya |
+|---|---|
+| `index.html` | Seluruh aplikasi (tampilan + kode) |
+| `manifest.webmanifest` | Nama, ikon, dan warna aplikasi saat di-install |
+| `sw.js` | *Service worker*: menyimpan aplikasi supaya bisa dibuka offline |
+| `icon-192.png`, `icon-512.png`, `maskable-512.png` | Ikon aplikasi |
+
+Semua file harus ada di **satu folder yang sama**.
+
+---
+
+## Langkah 1 — Taruh di internet pakai GitHub Pages (gratis)
+
+Paling gampang pakai laptop atau PC, tapi bisa juga dari tablet (buka github.com di Chrome, pilih "Situs desktop").
+
+1. Buka **github.com** → login (atau daftar dulu).
+2. Klik **+** di kanan atas → **New repository**.
+   - Repository name: `tinta`
+   - Pilih **Public** (GitHub Pages gratis hanya untuk repo publik).
+   - Klik **Create repository**.
+3. Di halaman repo, klik **uploading an existing file**.
+4. Pilih **semua file** di folder ini sekaligus (termasuk README.md) → tunggu selesai → klik **Commit changes**.
+5. Buka tab **Settings** → menu **Pages** (di kiri).
+   - Source: **Deploy from a branch**
+   - Branch: **main**, folder **/ (root)** → **Save**.
+6. Tunggu 1–2 menit, lalu refresh halaman itu. Muncul alamat seperti:
+   **`https://namakamu.github.io/tinta/`**
+
+> Repo publik artinya **kode** aplikasinya bisa dilihat orang. **Catatanmu tidak ikut terupload**: catatan tersimpan di tablet masing-masing.
+
+## Langkah 2 — Install di tablet
+
+1. Buka alamat tadi di **Chrome** di tablet.
+2. Ketuk **⋮** (kanan atas) → **Install app** / **Tambahkan ke layar utama**.
+   Bisa juga lewat tombol **Install aplikasi** di sidebar Tinta (muncul kalau Chrome mengizinkan).
+3. Ikon Tinta muncul di layar utama. Buka dari situ: tampil layar penuh, tanpa bilah Chrome.
+4. Coba matikan internet lalu buka lagi: tetap jalan.
+
+## Langkah 3 (opsional) — Jadikan file APK
+
+1. Buka **pwabuilder.com**, tempel alamat GitHub Pages-mu → **Start**.
+2. Pilih **Android** → **Generate Package** → unduh zip-nya.
+3. Di dalamnya ada file `.apk` untuk dipasang langsung di tablet (izinkan "Instal dari sumber tidak dikenal").
+   Ikuti juga petunjuk di zip itu soal file `assetlinks.json` supaya bilah alamat tidak muncul.
+
+---
+
+## ⚠️ Penting: jaga catatanmu
+
+- Catatan disimpan **di tablet itu saja** (IndexedDB browser), tidak tersinkron ke perangkat lain.
+- **Jangan** "Hapus data situs" / "Clear storage" untuk Tinta di pengaturan Chrome: catatanmu ikut terhapus.
+- Rajin pakai **Cadangkan** di sidebar: hasilnya file `tinta-cadangan-TANGGAL.json` di folder Download. Simpan ke Google Drive.
+- Pindah tablet atau install ulang? Buka Tinta → **Pulihkan** → pilih file cadangan itu.
+- Sidebar menampilkan kapan terakhir mencadangkan (merah kalau sudah lebih dari 7 hari).
+
+## Kalau mau mengubah aplikasinya
+
+1. Edit `index.html` (bisa langsung di GitHub: klik file → ikon pensil).
+2. Buka `sw.js`, naikkan versi di baris `const VERSION = 'tinta-v1';` jadi `'tinta-v2'`, dan seterusnya setiap kali mengubah file.
+3. Commit. Setelah 1–2 menit, buka Tinta **dua kali** (tutup lalu buka lagi) supaya versi baru terpasang.
+
+## Ide pengembangan berikutnya
+
+- **Sinkron antarperangkat** pakai Firebase atau Supabase (gratis untuk pemakaian pribadi).
+- **Impor PDF** untuk dicoret-coret (pakai pustaka pdf.js).
+- **Pengenalan tulisan tangan** biar bisa dicari.
+- **Folder** untuk mengelompokkan buku per mata kuliah.
+
+## Gestur & pintasan
+
+- Stylus aktif: menulis · Jari: geser & zoom (mode stylus menyala otomatis)
+- Cubit 2 jari: zoom · Ketuk 2 jari: urungkan · Ketuk 3 jari: ulangi
+- Selesai menggambar lalu **tahan**: jadi bentuk rapi (lingkaran, kotak, segitiga, garis)
+- Keyboard: `P` pena, `H` stabilo, `E` penghapus, `L` laso, `S` bentuk, `T` teks, `N` catatan tempel, `Ctrl+Z` urungkan
