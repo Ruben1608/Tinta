@@ -68,6 +68,21 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .add svg{width:34px;height:34px;margin:0 auto 6px}
 .note{max-width:1240px;margin:22px auto 0;color:var(--mut);font-size:13px}
 .empty{grid-column:1/-1;color:var(--mut);padding:40px 0;text-align:center}
+.fdnav{display:contents}
+.navh{display:none;margin:14px 10px 2px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+@media(min-width:760px){.navh{display:block}}
+.chip .fdi{fill:var(--fc);stroke:var(--fc)}
+.chip .fdt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px}
+.chip.addf{color:var(--mut)}
+.fold{position:relative;display:block;width:100%;aspect-ratio:4/3;margin-top:14px;border-radius:4px 14px 14px 14px;background:color-mix(in srgb,var(--cv) 72%,#000);box-shadow:0 10px 22px -12px rgba(0,0,0,.45);padding:0;text-align:left}
+.fold::before{content:"";position:absolute;left:0;top:-12px;width:44%;height:16px;border-radius:10px 12px 0 0;background:color-mix(in srgb,var(--cv) 72%,#000)}
+.fold .pp{position:absolute;left:9%;right:9%;top:9%;height:52%;border-radius:4px;background:#fff;opacity:.94;transform:rotate(-2.5deg)}
+.fold .pp+.pp{transform:rotate(2deg);left:12%;right:6%;top:7%;opacity:.8}
+.fold .fr{position:absolute;left:0;right:0;bottom:0;top:24%;border-radius:8px 8px 14px 14px;background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,0) 60%),var(--cv);box-shadow:0 -2px 6px -3px rgba(0,0,0,.3)}
+.fold .fn{position:absolute;left:12px;right:12px;bottom:10px;color:#fff;font-weight:700;font-size:14px;line-height:1.2;overflow-wrap:anywhere;max-height:2.4em;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.lt .ib{width:40px;height:40px}
+.mi .fdi{fill:var(--fc);stroke:var(--fc)}
+.mi[aria-current=true]{color:var(--acc);font-weight:700}
 </style>
 <section id="lib">
   <aside class="side">
@@ -77,6 +92,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
       <button class="chip" data-f="fav" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Favorit</button>
       <button class="chip" data-f="board" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>Papan</button>
       <button class="chip" data-f="trash" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Sampah</button>
+      <div class="fdnav" id="fdNav"></div>
       <button class="chip act" id="bkBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Cadangkan</button>
       <button class="chip act" id="rsBtn"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 17v3h16v-3"/></svg>Pulihkan</button>
       <button class="chip act" id="instBtn" hidden><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 8v6M9 11l3 3 3-3"/></svg>Install aplikasi</button>
@@ -86,7 +102,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   </aside>
   <div class="lmain">
   <header class="lt">
+    <button class="ib" id="upBtn" hidden aria-label="Kembali ke Dokumen" title="Dokumen"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h1 id="lh">Dokumen</h1>
+    <button class="ib" id="fdMenuBtn" hidden aria-label="Opsi folder" title="Opsi folder"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button>
     <span class="sync" id="sync1" title=""></span>
     <button class="pri" id="newBtn">Baru</button>
     <button class="sec" id="emptyTrash" hidden>Kosongkan</button>
@@ -254,7 +272,8 @@ const IC={
  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>',
  page:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',img:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/>',
  pdf:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 14h6M9 17h4"/>',edit:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>',
- clear:'<path d="M5 5l14 14M19 5L5 19"/>',paste:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 11h6M9 15h6"/>',plus:'<path d="M12 5v14M5 12h14"/>',open:'<path d="M4 6h6l2 2h8v11H4z"/>'
+ clear:'<path d="M5 5l14 14M19 5L5 19"/>',paste:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 11h6M9 15h6"/>',plus:'<path d="M12 5v14M5 12h14"/>',open:'<path d="M4 6h6l2 2h8v11H4z"/>',
+ folder:'<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',fplus:'<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M12 10v6M9 13h6"/>',out:'<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 13h6M12 10l3 3-3 3"/>'
 };
 const ico=n=>`<svg class="i" viewBox="0 0 24 24">${IC[n]}</svg>`;
 
@@ -262,7 +281,7 @@ const ico=n=>`<svg class="i" viewBox="0 0 24 24">${IC[n]}</svg>`;
 const LS='tinta.v1',LC='tinta.cfg.v1';
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-let S={nbs:{},pages:{},tomb:[]};
+let S={nbs:{},pages:{},fds:{},tomb:[]};
 const CFG0={tool:'pen',pen:{kind:'fountain',cs:['#1b1d22','#2f6bff','#e5383b'],ci:0,ws:[.35,.6,1],wi:1},hl:{cs:['#ffe34d','#7ef0a0','#ff8fa3'],ci:0,ws:[3,5,8],wi:1,straight:false},er:{mode:'stroke',ws:[3,8,16],wi:1,hl:false},tx:{cs:['#1b1d22','#2f6bff','#e5383b'],ci:0,ss:[16,22,32],si:1,f:'sans'},lz:{cs:['#ff2d2d','#2fbf71','#2f6bff'],ci:0},nt:{cs:['#ffe680','#ffc2d4','#bfe3ff'],ci:0},shp:{fill:false,arrow:false},finger:true,hold:true,penSeen:false};
 let cfg=Object.assign(structuredClone(CFG0),lsGet(LC)||{});
 const saveCfg=()=>lsSet(LC,cfg);
@@ -295,7 +314,7 @@ function makeDemo(){
 let idb=null,syncState='saving';
 function setSync(s){syncState=s;const t={ok:'Tersimpan di perangkat',saving:'Menyimpan…',err:'Gagal menyimpan! Segera cadangkan.',full:'Memori perangkat penuh'}[s];for(const el of [$('#sync1'),$('#sync2')]){el.dataset.s=s;el.title=t;el.setAttribute('aria-label',t)}}
 setSync('saving');
-function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open('tinta',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('nbs'))d.createObjectStore('nbs',{keyPath:'id'});if(!d.objectStoreNames.contains('pages'))d.createObjectStore('pages',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open('tinta',2);r.onupgradeneeded=()=>{const d=r.result;for(const n of ['nbs','pages','folders'])if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})};r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>d.close();res(d)};r.onblocked=()=>toast('Tutup Tinta di tab lain supaya bisa diperbarui');r.onerror=()=>rej(r.error)})}
 const idbAll=st=>new Promise((res,rej)=>{const q=idb.transaction(st).objectStore(st).getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)});
 const dirty=new Set();let flushT=0,flushing=false;
 function saveLocal(){if(dirty.size){setSync('saving');clearTimeout(flushT);flushT=setTimeout(flush,400)}}
@@ -304,8 +323,8 @@ async function flush(){
  if(!idb||flushing){clearTimeout(flushT);flushT=setTimeout(flush,400);return}
  flushing=true;const keys=[...dirty];dirty.clear();
  try{
-  await new Promise((res,rej)=>{const tx=idb.transaction(['nbs','pages'],'readwrite');
-   for(const key of keys){const [k,id]=key.split(':');const st=tx.objectStore(k==='nb'?'nbs':'pages'),o=k==='nb'?S.nbs[id]:S.pages[id];if(o){const c={...o};delete c._new;if(c.items)c.items=c.items.map(it=>{if(!it._new)return it;const q={...it};delete q._new;return q});st.put(c)}else st.delete(id)}
+  await new Promise((res,rej)=>{const tx=idb.transaction(['nbs','pages','folders'],'readwrite');
+   for(const key of keys){const [k,id]=key.split(':');const st=tx.objectStore(k==='nb'?'nbs':k==='fd'?'folders':'pages'),o=(k==='nb'?S.nbs:k==='fd'?S.fds:S.pages)[id];if(o){const c={...o};delete c._new;if(c.items)c.items=c.items.map(it=>{if(!it._new)return it;const q={...it};delete q._new;return q});st.put(c)}else st.delete(id)}
    tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)});
   setSync(dirty.size?'saving':'ok');
  }catch(e){console.warn(e);keys.forEach(k=>dirty.add(k));setSync(e?.name==='QuotaExceededError'?'full':'err')}
@@ -318,8 +337,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty.size
 async function initStore(){
  try{
   idb=await idbOpen();
-  const [ns,ps]=await Promise.all([idbAll('nbs'),idbAll('pages')]);
-  ns.forEach(n=>S.nbs[n.id]=n);ps.forEach(p=>S.pages[p.id]=p);
+  const [ns,ps,fs]=await Promise.all([idbAll('nbs'),idbAll('pages'),idbAll('folders')]);
+  ns.forEach(n=>S.nbs[n.id]=n);ps.forEach(p=>S.pages[p.id]=p);fs.forEach(f=>S.fds[f.id]=f);
   if(!ns.length){const old=lsGet(LS);if(old&&old.nbs&&Object.keys(old.nbs).length){Object.assign(S.nbs,old.nbs);Object.assign(S.pages,old.pages||{});Object.keys(S.nbs).forEach(id=>push('nb',id));Object.keys(S.pages).forEach(id=>push('pg',id));toast('Catatan lama dipindahkan ke penyimpanan baru')}
    else if(!lsGet('tinta.seen')){makeDemo();Object.keys(S.nbs).forEach(id=>push('nb',id));Object.keys(S.pages).forEach(id=>push('pg',id))}}
   lsSet('tinta.seen',1);
@@ -334,12 +353,13 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 function bkNote(){const el=$('#bkInfo'),t=lsGet('tinta.backup'),n=Object.keys(S.nbs).length;if(!n){el.textContent='';return}
  if(!t){el.textContent='Belum pernah dicadangkan.';el.className='bkinfo warn';return}
  const days=Math.floor((now()-t)/864e5);el.textContent='Cadangan terakhir: '+(days<1?'hari ini':days+' hari lalu');el.className='bkinfo'+(days>=7?' warn':'')}
-$('#bkBtn').onclick=()=>{flush();const data={app:'tinta',v:1,at:new Date().toISOString(),nbs:S.nbs,pages:S.pages};const blob=new Blob([JSON.stringify(data)],{type:'application/json'});saveFile(`tinta-cadangan-${today()}.json`,blob);lsSet('tinta.backup',now());bkNote()};
+$('#bkBtn').onclick=()=>{flush();const data={app:'tinta',v:2,at:new Date().toISOString(),nbs:S.nbs,pages:S.pages,fds:S.fds};const blob=new Blob([JSON.stringify(data)],{type:'application/json'});saveFile(`tinta-cadangan-${today()}.json`,blob);lsSet('tinta.backup',now());bkNote()};
 $('#rsBtn').onclick=()=>$('#rsFile').click();
 $('#rsFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{let d;try{d=JSON.parse(r.result)}catch(err){toast('File cadangan tidak terbaca');return}
  if(!d||d.app!=='tinta'||!d.nbs||!d.pages){toast('Ini bukan file cadangan Tinta');return}
  let a=0,u=0;for(const n of Object.values(d.nbs)){if(!n||!n.id||!Array.isArray(n.pages))continue;const l=S.nbs[n.id];if(!l){S.nbs[n.id]=n;a++;push('nb',n.id)}else if((n.u||0)>(l.u||0)){S.nbs[n.id]=n;u++;push('nb',n.id)}}
  for(const p of Object.values(d.pages)){if(!p||!p.id||!Array.isArray(p.items))continue;const l=S.pages[p.id];if(!l||(p.u||0)>(l.u||0)){S.pages[p.id]=p;push('pg',p.id)}}
+ for(const f of Object.values(d.fds||{})){if(!f||!f.id||typeof f.t!=='string')continue;const l=S.fds[f.id];if(!l||(f.u||0)>(l.u||0)){S.fds[f.id]=f;push('fd',f.id)}}
  renderLib();toast(`Dipulihkan: ${a} buku baru, ${u} diperbarui`)};r.readAsText(f)});
 
 /* ---------- install ---------- */
@@ -353,23 +373,46 @@ if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventList
 let filt='all',cur={nb:null,pi:0};
 const fmtD=t=>new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short'});
 function nbText(nb){return nb.pages.map(id=>(S.pages[id]?.items||[]).filter(i=>i.t==='x').map(i=>i.v).join(' ')).join(' ')}
+const FD=()=>filt.startsWith('fd:')?S.fds[filt.slice(3)]:null;
+const fdOf=nb=>nb.fd&&S.fds[nb.fd]?S.fds[nb.fd]:null;
+const fdList=()=>Object.values(S.fds).sort((a,b)=>a.t.localeCompare(b.t,'id',{numeric:true,sensitivity:'base'}));
+const fdCount=fd=>Object.values(S.nbs).filter(n=>!n.trash&&n.fd===fd.id).length;
+const fdIco=(c,cls='i')=>`<svg class="${cls} fdi" viewBox="0 0 24 24" style="--fc:${esc(c)}">${IC.folder}</svg>`;
+const DOTS='<svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>';
+function setFilt(f){filt=f;renderLib();$('#shelf').scrollTop=0}
+function renderNav(){
+ $('#fdNav').innerHTML=`<span class="navh">Folder</span>`+fdList().map(f=>`<button class="chip" data-f="fd:${esc(f.id)}" aria-pressed="false">${fdIco(f.c,'')}<span class="fdt">${esc(f.t)}</span></button>`).join('')+`<button class="chip addf" id="addFd"><svg viewBox="0 0 24 24">${IC.fplus}</svg>Folder baru</button>`;
+}
 function renderLib(){
- const q=$('#q').value.trim().toLowerCase();
- const list=Object.values(S.nbs).filter(nb=>(filt==='trash'?nb.trash:!nb.trash)&&(filt!=='fav'||nb.fav)&&(filt!=='board'||nb.o==='inf')&&(!q||nb.t.toLowerCase().includes(q)||nbText(nb).toLowerCase().includes(q))).sort((a,b)=>b.u-a.u);
- $('#lh').textContent={all:'Dokumen',fav:'Favorit',board:'Papan',trash:'Sampah'}[filt];
+ if(filt.startsWith('fd:')&&!FD())filt='all';
+ renderNav();$$('[data-f]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===filt));
+ const q=$('#q').value.trim().toLowerCase(),fd=FD();
+ const list=Object.values(S.nbs).filter(nb=>(filt==='trash'?nb.trash:!nb.trash)&&(filt!=='fav'||nb.fav)&&(filt!=='board'||nb.o==='inf')&&(!fd||nb.fd===fd.id)&&(filt!=='all'||q||!fdOf(nb))&&(!q||nb.t.toLowerCase().includes(q)||nbText(nb).toLowerCase().includes(q))).sort((a,b)=>b.u-a.u);
+ const folders=filt==='all'?fdList().filter(f=>!q||f.t.toLowerCase().includes(q)):[];
+ $('#lh').textContent=fd?fd.t:{all:'Dokumen',fav:'Favorit',board:'Papan',trash:'Sampah'}[filt];
+ $('#upBtn').hidden=$('#fdMenuBtn').hidden=!fd;
+ $('#q').placeholder=fd?'Cari di folder ini':'Cari judul atau isi teks';
  $('#newBtn').hidden=filt==='trash';$('#emptyTrash').hidden=filt!=='trash'||!list.length;
- const cards=list.map(nb=>`<div class="nb" data-id="${esc(nb.id)}">
+ const showFd=filt!=='trash'&&!fd;
+ const fcards=folders.map(f=>{const n=fdCount(f);return `<div class="nb" data-fd="${esc(f.id)}">
+  <button class="fold" style="--cv:${esc(f.c)}" data-openfd aria-label="Buka folder ${esc(f.t)}">${n?'<i class="pp"></i>':''}${n>1?'<i class="pp"></i>':''}<span class="fr"></span><span class="fn">${esc(f.t)}</span></button>
+  <div class="meta"><div><b>${esc(f.t)}</b><small>Folder · ${n} buku</small></div><button class="ib" data-fmenu aria-label="Opsi folder ${esc(f.t)}">${DOTS}</button></div></div>`}).join('');
+ const cards=list.map(nb=>{const f=showFd&&fdOf(nb);return `<div class="nb" data-id="${esc(nb.id)}">
   <button class="cover${nb.o==='l'||nb.o==='inf'?' land':''}${nb.o==='inf'?' board':''}" style="--cv:${esc(nb.cv)}" data-open aria-label="Buka ${esc(nb.t)}">${nb.o==='inf'?`<canvas data-th="${esc(nb.id)}"></canvas>`:`<span class="lab">${esc(nb.t)}</span>`}${nb.fav?`<span class="star">${ico('star')}</span>`:''}</button>
-  <div class="meta"><div><b>${nb.demo?'✦ ':''}${esc(nb.t)}</b><small>${nb.o==='inf'?(nb.pages.length>1?nb.pages.length+' papan':'Papan'):nb.pages.length+' hlm'} · ${fmtD(nb.u)}</small></div><button class="ib" data-menu aria-label="Opsi ${esc(nb.t)}"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button></div></div>`).join('');
- const emp={all:q?'Tidak ada yang cocok.':'',fav:'Belum ada favorit. Tandai lewat menu ⋯.',board:'Belum ada papan. Pilih "Papan tak terbatas" saat membuat baru.',trash:'Sampah kosong.'}[filt];
- $('#grid').innerHTML=((filt==='all'||filt==='board')&&!q?`<button class="add" id="addNb"><span>${ico('plus').replace('class="i"','class="i" style="width:34px;height:34px"')}Baru</span></button>`:'')+cards+(list.length||!emp?'':`<p class="empty">${emp}</p>`);
+  <div class="meta"><div><b>${nb.demo?'✦ ':''}${esc(nb.t)}</b><small>${nb.o==='inf'?(nb.pages.length>1?nb.pages.length+' papan':'Papan'):nb.pages.length+' hlm'} · ${fmtD(nb.u)}${f?' · '+esc(f.t):''}</small></div><button class="ib" data-menu aria-label="Opsi ${esc(nb.t)}">${DOTS}</button></div></div>`}).join('');
+ const emp=fd?(q?'Tidak ada yang cocok di folder ini.':'Folder ini masih kosong. Buat buku baru di sini, atau pindahkan buku lewat menu ⋯ → Pindah ke folder.'):{all:q?'Tidak ada yang cocok.':'',fav:'Belum ada favorit. Tandai lewat menu ⋯.',board:'Belum ada papan. Pilih "Papan tak terbatas" saat membuat baru.',trash:'Sampah kosong.'}[filt];
+ $('#grid').innerHTML=((filt==='all'||filt==='board'||fd)&&!q?`<button class="add" id="addNb"><span>${ico('plus').replace('class="i"','class="i" style="width:34px;height:34px"')}Baru</span></button>`:'')+fcards+cards+(list.length||folders.length||!emp?'':`<p class="empty">${emp}</p>`);
  $('#grid').querySelectorAll('[data-th]').forEach(cv=>{const nb=S.nbs[cv.dataset.th],pg=nb&&S.pages[nb.pages[0]];if(!pg)return;const t=renderPageSync(pg,1,360);cv.replaceWith(t)});
  $('#demoNote').hidden=!list.some(n=>n.demo);
 }
 $('#q').addEventListener('input',renderLib);
-$$('.chip').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;$$('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderLib()}));
+$('.side nav').addEventListener('click',e=>{if(e.target.closest('#addFd'))return folderDialog();const b=e.target.closest('[data-f]');if(b){if(filt!==b.dataset.f)$('#q').value='';setFilt(b.dataset.f)}});
+$('#upBtn').addEventListener('click',()=>{$('#q').value='';setFilt('all')});
+$('#fdMenuBtn').addEventListener('click',()=>{const f=FD();if(f)fdMenu(f)});
 $('#grid').addEventListener('click',e=>{
  if(e.target.closest('#addNb'))return newNbDialog();
+ const fc=e.target.closest('[data-fd]');
+ if(fc){const f=S.fds[fc.dataset.fd];if(!f)return;if(e.target.closest('[data-fmenu]'))fdMenu(f);else{$('#q').value='';setFilt('fd:'+f.id)}return}
  const card=e.target.closest('.nb');if(!card)return;const nb=S.nbs[card.dataset.id];
  if(e.target.closest('[data-open]')){if(nb.trash)nbMenu(nb);else openNb(nb.id)}
  else if(e.target.closest('[data-menu]'))nbMenu(nb);
@@ -393,13 +436,14 @@ function bindTpl(root,st,onChange){
 }
 function newNbDialog(){
  const st={t:'',cv:COVERS[Math.floor(Math.random()*COVERS.length)],paper:'lined',pc:'w',o:'p'};
- openSheet(`<h3>Buku catatan baru</h3><input type="text" id="nt" placeholder="Judul, misal: Aljabar Linear" maxlength="60"><h4>Sampul</h4><div class="cvs">${COVERS.map(c=>`<button style="--c:${c}" data-cv="${c}" aria-pressed="${c===st.cv}" aria-label="Sampul ${c}"></button>`).join('')}</div><h4>Kertas</h4>${tplPicker(st.paper,st.pc)}<h4>Orientasi</h4><div class="seg"><button data-o="p" aria-pressed="true">Potret</button><button data-o="l" aria-pressed="false">Lanskap</button><button data-o="inf" aria-pressed="false">Papan tak terbatas</button></div><div class="acts"><button class="sec" data-x>Batal</button><button class="pri" data-ok>Buat</button></div>`,s=>{
+ const fd=FD();if(fd)st.fd=fd.id;
+ openSheet(`<h3>Buku catatan baru</h3>${fd?`<p style="margin:-8px 0 12px;color:var(--mut);font-size:14px">Di folder “${esc(fd.t)}”</p>`:''}<input type="text" id="nt" placeholder="Judul, misal: Aljabar Linear" maxlength="60"><h4>Sampul</h4><div class="cvs">${COVERS.map(c=>`<button style="--c:${c}" data-cv="${c}" aria-pressed="${c===st.cv}" aria-label="Sampul ${c}"></button>`).join('')}</div><h4>Kertas</h4>${tplPicker(st.paper,st.pc)}<h4>Orientasi</h4><div class="seg"><button data-o="p" aria-pressed="true">Potret</button><button data-o="l" aria-pressed="false">Lanskap</button><button data-o="inf" aria-pressed="false">Papan tak terbatas</button></div><div class="acts"><button class="sec" data-x>Batal</button><button class="pri" data-ok>Buat</button></div>`,s=>{
   s.querySelectorAll('[data-cv]').forEach(b=>b.onclick=()=>{st.cv=b.dataset.cv;s.querySelectorAll('[data-cv]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   s.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{st.o=b.dataset.o;s.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   bindTpl(s,st);
   if(filt==='board')s.querySelector('[data-o=inf]').click();
   s.querySelector('[data-x]').onclick=closeSheet;
-  const go=()=>{st.t=s.querySelector('#nt').value.trim()||'Catatan baru';const nb={id:uid(),t:st.t,cv:st.cv,paper:st.paper,pc:st.pc,o:st.o,pages:[],fav:false,u:now()};S.nbs[nb.id]=nb;const pg=newPage(nb);nb.pages.push(pg.id);touchPg(pg);closeSheet();renderLib();openNb(nb.id)};
+  const go=()=>{st.t=s.querySelector('#nt').value.trim()||'Catatan baru';const nb={id:uid(),t:st.t,cv:st.cv,paper:st.paper,pc:st.pc,o:st.o,pages:[],fav:false,u:now()};if(st.fd&&S.fds[st.fd])nb.fd=st.fd;S.nbs[nb.id]=nb;const pg=newPage(nb);nb.pages.push(pg.id);touchPg(pg);closeSheet();renderLib();openNb(nb.id)};
   s.querySelector('[data-ok]').onclick=go;s.querySelector('#nt').onkeydown=e=>{if(e.key==='Enter')go()};
  });
 }
@@ -415,12 +459,14 @@ function nbMenu(nb){
  <button class="mi" data-a="ren">${ico('edit')}Ganti nama</button>
  <button class="mi" data-a="fav">${ico('star')}${nb.fav?'Hapus dari favorit':'Tandai favorit'}</button>
  <button class="mi" data-a="dup">${ico('copy')}Duplikat buku</button>
+ <button class="mi" data-a="mv">${ico('folder')}Pindah ke folder${fdOf(nb)?` <small style="color:var(--mut);margin-left:auto">${esc(fdOf(nb).t)}</small>`:''}</button>
  <h4>Ganti sampul</h4><div class="cvs">${COVERS.map(c=>`<button style="--c:${c}" data-cv="${c}" aria-pressed="${c===nb.cv}" aria-label="Sampul ${c}"></button>`).join('')}</div>
  <button class="mi red" data-a="del" style="margin-top:12px">${ico('trash')}Pindah ke Sampah</button>`,s=>{
   s.querySelectorAll('[data-cv]').forEach(b=>b.onclick=()=>{nb.cv=b.dataset.cv;touchNb(nb);s.querySelectorAll('[data-cv]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLib()});
   s.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
    if(a==='open'){closeSheet();openNb(nb.id)}
    if(a==='ren')renameDialog(nb);
+   if(a==='mv')moveDialog(nb);
    if(a==='fav'){nb.fav=!nb.fav;touchNb(nb);closeSheet();renderLib()}
    if(a==='dup'){const n2={...nb,id:uid(),t:nb.t+' (salinan)',pages:[],fav:false,u:now()};delete n2.demo;S.nbs[n2.id]=n2;nb.pages.forEach(id=>{const p=S.pages[id];if(!p)return;const q={...structuredClone(p),id:uid(),nb:n2.id,u:now()};S.pages[q.id]=q;n2.pages.push(q.id);push('pg',q.id)});touchNb(n2);closeSheet();renderLib();toast('Buku diduplikat')}
    if(a==='del'){closeSheet();if(nb.demo)deleteNb(nb);else{nb.trash=now();touchNb(nb)}renderLib();toast(nb.demo?'Buku contoh dihapus':'Dipindah ke Sampah')}
@@ -428,6 +474,44 @@ function nbMenu(nb){
  });
 }
 function deleteNb(nb){nb.pages.forEach(id=>{delete S.pages[id];push('pg',id)});delete S.nbs[nb.id];push('nb',nb.id)}
+
+/* ---------- folder ---------- */
+function folderDialog(fd,after){
+ const st={t:fd?.t||'',c:fd?.c||COVERS[Math.floor(Math.random()*COVERS.length)]};
+ openSheet(`<h3>${fd?'Ubah folder':'Folder baru'}</h3><input type="text" id="nt" placeholder="Nama folder, misal: Semester 3" maxlength="40" value="${esc(st.t)}"><h4>Warna</h4><div class="cvs">${COVERS.map(c=>`<button style="--c:${c};height:40px;border-radius:10px" data-cv="${c}" aria-pressed="${c===st.c}" aria-label="Warna ${c}"></button>`).join('')}</div><div class="acts"><button class="sec" data-x>Batal</button><button class="pri" data-ok>${fd?'Simpan':'Buat'}</button></div>`,s=>{
+  s.querySelectorAll('[data-cv]').forEach(b=>b.onclick=()=>{st.c=b.dataset.cv;s.querySelectorAll('[data-cv]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  s.querySelector('[data-x]').onclick=closeSheet;
+  const go=()=>{const t=s.querySelector('#nt').value.trim();if(!t&&!fd){s.querySelector('#nt').focus();toast('Beri nama foldernya dulu');return}
+   const f=fd||{id:uid()};f.t=t||f.t;f.c=st.c;f.u=now();S.fds[f.id]=f;push('fd',f.id);closeSheet();
+   if(after)after(f);else if(!fd){$('#q').value='';setFilt('fd:'+f.id);toast('Folder dibuat')}else renderLib()};
+  s.querySelector('[data-ok]').onclick=go;s.querySelector('#nt').onkeydown=e=>{if(e.key==='Enter')go()};
+ });
+}
+function fdMenu(fd){
+ const n=fdCount(fd);
+ openSheet(`<h3>${esc(fd.t)}</h3><p style="margin:-8px 0 8px;color:var(--mut);font-size:14px">Folder · ${n} buku</p>
+ ${filt==='fd:'+fd.id?'':`<button class="mi" data-a="open">${ico('open')}Buka</button>`}
+ <button class="mi" data-a="edit">${ico('edit')}Ganti nama & warna</button>
+ <button class="mi red" data-a="del">${ico('trash')}Hapus folder</button>`,s=>{
+  s.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+   if(a==='open'){closeSheet();$('#q').value='';setFilt('fd:'+fd.id)}
+   if(a==='edit')folderDialog(fd);
+   if(a==='del')confirmBox('Hapus folder?',n?`Folder "${fd.t}" dihapus. ${n} buku di dalamnya pindah ke Dokumen, tidak ikut terhapus.`:`Folder "${fd.t}" dihapus.`,'Hapus folder',()=>{deleteFd(fd);toast('Folder dihapus')});
+  });
+ });
+}
+function deleteFd(fd){Object.values(S.nbs).forEach(nb=>{if(nb.fd===fd.id){delete nb.fd;touchNb(nb)}});delete S.fds[fd.id];push('fd',fd.id);if(filt==='fd:'+fd.id)filt='all';renderLib()}
+function moveNb(nb,fid){const old=fdOf(nb);if((old?.id||'')===(fid||''))return;if(fid)nb.fd=fid;else delete nb.fd;touchNb(nb);renderLib();toast(fid?'Dipindah ke “'+S.fds[fid].t+'”':'Dikeluarkan dari folder')}
+function moveDialog(nb){
+ const curId=fdOf(nb)?.id||'';
+ openSheet(`<h3>Pindahkan “${esc(nb.t)}”</h3>
+ <button class="mi" data-mv="" aria-current="${!curId}">${ico('out')}Tanpa folder (Dokumen)</button>
+ ${fdList().map(f=>`<button class="mi" data-mv="${esc(f.id)}" aria-current="${f.id===curId}">${fdIco(f.c)}<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.t)}</span>${f.id===curId?'<small>sekarang</small>':''}</button>`).join('')}
+ <button class="mi" data-new style="color:var(--acc)">${ico('fplus')}Folder baru…</button>`,s=>{
+  s.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{closeSheet();moveNb(nb,b.dataset.mv)});
+  s.querySelector('[data-new]').onclick=()=>folderDialog(null,f=>moveNb(nb,f.id));
+ });
+}
 
 /* ---------- gambar kertas & isi ---------- */
 function drawInfPaper(c,pg,r){
