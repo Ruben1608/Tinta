@@ -70,7 +70,14 @@ Paling gampang pakai laptop atau PC, tapi bisa juga dari tablet (buka github.com
 - **Sinkron antarperangkat** pakai Firebase atau Supabase (gratis untuk pemakaian pribadi).
 - **Impor PDF** untuk dicoret-coret (pakai pustaka pdf.js).
 - **Pengenalan tulisan tangan** biar bisa dicari.
-- **Folder** untuk mengelompokkan buku per mata kuliah.
+
+## Folder
+
+- Buat folder lewat **Folder baru** di sidebar, misalnya satu folder per mata kuliah atau per semester.
+- Masukkan buku: menu **⋯** pada buku → **Pindah ke folder**. Tekan **Baru** saat sedang di dalam folder untuk membuat buku langsung di folder itu.
+- Di **Dokumen** tampil folder dan buku yang belum masuk folder. Pencarian di Dokumen tetap mencari di semua folder.
+- **Hapus folder** tidak menghapus bukunya: buku di dalamnya kembali ke Dokumen.
+- Folder ikut tersimpan di file **Cadangkan**. Cadangan lama (sebelum ada folder) tetap bisa dipulihkan.
 
 ## Gestur & pintasan
 
