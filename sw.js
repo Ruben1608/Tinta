@@ -1,6 +1,6 @@
 // Service worker Tinta: membuat aplikasi tetap bisa dibuka tanpa internet.
 // Ganti angka versi setiap kali kamu mengubah file, supaya cache lama dibuang.
-const VERSION = 'tinta-v2';
+const VERSION = 'tinta-v3';
 const CORE = [
   './',
   './index.html',
