@@ -53,6 +53,17 @@ Paling gampang pakai laptop atau PC, tapi bisa juga dari tablet (buka github.com
 
 ---
 
+## Baru di v7: ✦ AI Study
+
+Tombol **✦** di bilah atas editor (sebelah titik hijau).
+
+1. Pilih **halaman** (maks. 6), atau lingkari dulu bagian catatan dengan **laso** lalu pilih *Bagian yang dipilih laso*.
+2. Pilih aksi: **Ringkas**, **Jelaskan konsep**, **Buat kuis**, **Buat flashcard**, **Ubah jadi teks**, atau **Periksa jawabanku**. Boleh tambah arahan sendiri.
+3. Ketuk **Bagikan ke Claude**, lalu pilih aplikasi **Claude** di menu Bagikan. Gambar halaman dan instruksinya ikut terkirim (instruksi juga disalin, jadi tinggal tempel kalau tidak muncul).
+4. Salin jawaban Claude, lalu kembali ke NoteFlow: **✦ → Tempel jawaban AI ke catatan** (atau menu ⋯ → *Tempel jawaban AI*). Jawabannya jadi kotak ungu berlabel **✦ Jawaban AI**, terpisah dari tulisan aslimu.
+
+Privasi: NoteFlow tidak mengirim apa pun sendiri. Gambar hanya dikirim ke aplikasi yang kamu pilih di menu Bagikan.
+
 ## Baru di v6: NoteFlow
 
 - Nama aplikasi menjadi **NoteFlow** dengan logo **N** ungu.
