@@ -51,6 +51,15 @@ Paling gampang pakai laptop atau PC, tapi bisa juga dari tablet (buka github.com
 
 ---
 
+## Tinta & pena (v4)
+
+- **Prediksi goresan**: tinta digambar sedikit di depan ujung stylus, jadi terasa tanpa jeda. Bisa dimatikan di pengaturan pena (ketuk ikon ⚙ di pil pena).
+- **Penghalus tulisan**: tulisan yang gemetar otomatis dihaluskan. Atur 0–100% di pengaturan pena (bawaan 50%).
+- **Tekanan & kemiringan**: pena tinta dan kuas ikut menebal saat stylus ditekan atau dimiringkan (kemiringan hanya terbaca kalau stylus-mu mendukung). Pena tinta juga meniru mata pena miring: garis ke arah tertentu lebih tebal.
+- **Stabilo lurus otomatis**: goresan stabilo yang hampir lurus diluruskan sendiri (dan dibuat datar kalau hampir mendatar). Ada juga opsi "Selalu garis lurus".
+- **Ukuran kertas**: A4, Letter, atau A5, dipilih saat membuat buku atau lewat ⋯ → Template & warna kertas.
+- **Balik halaman**: ⋯ → Tampilan halaman → *Balik halaman*. Geser ke samping (2 jari, atau 1 jari dalam mode stylus) atau pakai tombol ‹ › untuk membalik halaman seperti buku.
+
 ## ⚠️ Penting: jaga catatanmu
 
 - Catatan disimpan **di tablet itu saja** (IndexedDB browser), tidak tersinkron ke perangkat lain.
