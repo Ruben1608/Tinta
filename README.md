@@ -51,6 +51,13 @@ Paling gampang pakai laptop atau PC, tapi bisa juga dari tablet (buka github.com
 
 ---
 
+## Baru di v5
+
+- **Pensil** dengan tekstur grafit (pilih di pil pena, ikon keempat).
+- Pengaturan pena (ikon ⚙ di pil pena): **Ketajaman ujung** (ujung goresan meruncing), **Sensitivitas tekanan**, **Opasitas**, dan **Pola garis** (solid, putus-putus, titik-titik).
+- Rak: **Terakhir dibuka** di sidebar, dan tombol **grid/list** di sebelah tombol Baru.
+- Editor: **thumbnail halaman di sidebar kiri**. Buka/tutup lewat ikon panel di sebelah judul, lalu ketuk thumbnail untuk pindah halaman.
+
 ## Tinta & pena (v4)
 
 - **Prediksi goresan**: tinta digambar sedikit di depan ujung stylus, jadi terasa tanpa jeda. Bisa dimatikan di pengaturan pena (ketuk ikon ⚙ di pil pena).

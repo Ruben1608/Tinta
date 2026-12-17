@@ -51,6 +51,12 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .lbar input{flex:1 1 200px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bar);color:var(--ink);font:inherit;font-size:16px;padding:0 14px}
 #shelf{flex:1;overflow:auto;padding:14px 16px calc(28px + env(safe-area-inset-bottom))}
 #grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:26px 18px}
+#grid.list{grid-template-columns:minmax(0,1fr);gap:8px}
+#grid.list .nb{flex-direction:row;align-items:center;gap:14px;padding:8px 10px;border-radius:14px;background:var(--bar);border:1px solid var(--line)}
+#grid.list .cover{width:46px;flex:none}#grid.list .cover.land{width:62px}#grid.list .cover .lab,#grid.list .cover .star{display:none}
+#grid.list .fold{width:62px;flex:none;margin-top:8px}#grid.list .fold .fn{display:none}
+#grid.list .meta{flex:1;align-items:center}#grid.list .meta .ib{margin-top:0}
+#grid.list .add{aspect-ratio:auto;height:60px;display:flex;justify-content:center}#grid.list .add span{display:flex;align-items:center;gap:8px}#grid.list .add svg{width:22px!important;height:22px!important;margin:0}
 .nb{display:flex;flex-direction:column;gap:8px}
 .cover{position:relative;aspect-ratio:3/4;border-radius:6px 14px 14px 6px;background:var(--cv);box-shadow:inset 10px 0 0 rgba(0,0,0,.16),inset 12px 0 0 rgba(255,255,255,.12),0 10px 22px -12px rgba(0,0,0,.45);overflow:hidden;padding:0;text-align:left}
 .cover.land{aspect-ratio:4/3}
@@ -89,6 +95,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
     <div class="brand">Tinta<span>.</span></div>
     <nav aria-label="Rak">
       <button class="chip" data-f="all" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Dokumen</button>
+      <button class="chip" data-f="recent" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Terakhir dibuka</button>
       <button class="chip" data-f="fav" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Favorit</button>
       <button class="chip" data-f="board" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>Papan</button>
       <button class="chip" data-f="trash" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Sampah</button>
@@ -105,6 +112,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
     <button class="ib" id="upBtn" hidden aria-label="Kembali ke Dokumen" title="Dokumen"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h1 id="lh">Dokumen</h1>
     <button class="ib" id="fdMenuBtn" hidden aria-label="Opsi folder" title="Opsi folder"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button>
+    <button class="ib" id="viewBtn" aria-label="Ganti tampilan grid/list" title="Grid / list"></button>
     <span class="sync" id="sync1" title=""></span>
     <button class="pri" id="newBtn">Baru</button>
     <button class="sec" id="emptyTrash" hidden>Kosongkan</button>
@@ -132,9 +140,17 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .sep{width:1px;height:24px;background:var(--line);margin:0 4px;flex:none}
 .fl{position:absolute;z-index:2;top:10px;display:flex;align-items:center;gap:1px;padding:3px;border-radius:14px;background:color-mix(in srgb,var(--bar) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 6px 18px -8px rgba(0,0,0,.4)}
 #ur{left:10px}#ur .ib{width:38px;height:38px}
+#tside{position:absolute;left:0;top:0;bottom:0;width:150px;z-index:3;background:var(--bar);border-right:1px solid var(--line);overflow-y:auto;padding:10px 12px 70px;display:flex;flex-direction:column;gap:12px;box-shadow:6px 0 18px -14px rgba(0,0,0,.5)}
+#tside>*{flex:none}
+#tside button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--mut);padding:5px;border:2px solid transparent;border-radius:10px}
+#tside button[aria-current=true]{border-color:var(--acc);color:var(--acc)}
+#stage #tside canvas{position:static;inset:auto;width:100%;height:auto;border-radius:3px;box-shadow:0 2px 8px -3px rgba(0,0,0,.35);background:#fff}
+#tside .tadd{border:2px dashed var(--line);min-height:64px;justify-content:center}
+#stage.ts #ur{left:160px}#stage.ts #pgchip{left:162px}#stage.ts #quick{left:calc(50% + 75px)}
+@media(max-width:640px){#tside{width:112px}#stage.ts #pgchip{left:122px}#stage.ts #quick{left:122px;max-width:calc(100% - 132px)}}
 #quick{left:50%;transform:translateX(-50%);max-width:calc(100% - 200px);overflow-x:auto;scrollbar-width:none}
 #quick:empty{display:none}
-@media(max-width:640px){#quick{left:10px;transform:none;max-width:calc(100% - 20px)}#ur{top:auto;left:auto;right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.sw{width:34px}.pk{width:36px}}
+@media(max-width:640px){#quick{left:10px;transform:none;max-width:calc(100% - 20px)}#ur{top:auto;left:auto;right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.sw{width:32px}.pk{width:31px}}
 .pk{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;flex:none}
 .pk[aria-pressed=true]{background:var(--acc2);color:var(--acc)}
 .pk svg.i{width:20px;height:20px}
@@ -165,6 +181,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <section id="ed" hidden>
   <header class="top">
     <button class="ib" id="back" aria-label="Kembali ke rak buku" title="Rak buku"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="ib" id="sideBtn" aria-label="Thumbnail halaman" title="Thumbnail halaman"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
     <button class="ttl" id="ttl" title="Ganti nama"></button>
     <nav class="tools" id="tools">
       <button class="tl" data-t="pen" title="Pena (P)" aria-label="Pena"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></button>
@@ -190,6 +207,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
     <div id="quick" class="fl"></div>
     <div id="selbar" hidden></div>
     <div id="zoomi"></div>
+    <aside id="tside" hidden aria-label="Thumbnail halaman"></aside>
     <div id="pgchip">
       <button id="prev" aria-label="Halaman sebelumnya"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
       <button id="pno" aria-label="Lihat semua halaman"></button>
@@ -287,6 +305,8 @@ let S={nbs:{},pages:{},fds:{},tomb:[]};
 const CFG0={tool:'pen',pen:{kind:'fountain',cs:['#1b1d22','#2f6bff','#e5383b'],ci:0,ws:[.35,.6,1],wi:1},hl:{cs:['#ffe34d','#7ef0a0','#ff8fa3'],ci:0,ws:[3,5,8],wi:1,straight:false},er:{mode:'stroke',ws:[3,8,16],wi:1,hl:false},tx:{cs:['#1b1d22','#2f6bff','#e5383b'],ci:0,ss:[16,22,32],si:1,f:'sans'},lz:{cs:['#ff2d2d','#2fbf71','#2f6bff'],ci:0},nt:{cs:['#ffe680','#ffc2d4','#bfe3ff'],ci:0},shp:{fill:false,arrow:false},finger:true,hold:true,penSeen:false,smooth:.5,predict:true,view:'scroll'};
 let cfg=Object.assign(structuredClone(CFG0),lsGet(LC)||{});
 if(cfg.hl&&cfg.hl.auto===undefined)cfg.hl.auto=true;
+for(const [k,v] of Object.entries({sharp:.5,sens:.5,op:1,ds:''}))if(cfg.pen[k]===undefined)cfg.pen[k]=v;
+if(cfg.lib===undefined)cfg.lib='grid';if(cfg.side===undefined)cfg.side=innerWidth>900;
 const saveCfg=()=>lsSet(LC,cfg);
 
 /* ---------- contoh awal ---------- */
@@ -334,7 +354,7 @@ async function flush(){
  flushing=false;if(dirty.size){clearTimeout(flushT);flushT=setTimeout(flush,800)}
 }
 const touchNb=nb=>{nb.u=now();if(nb.demo)delete nb.demo;push('nb',nb.id)};
-const touchPg=pg=>{pg.u=now();bumpRev(pg);const nb=S.nbs[pg.nb];if(nb)touchNb(nb);push('pg',pg.id)};
+const touchPg=pg=>{pg.u=now();sideDirty(pg);bumpRev(pg);const nb=S.nbs[pg.nb];if(nb)touchNb(nb);push('pg',pg.id)};
 window.addEventListener('pagehide',()=>{if(dirty.size)flush()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty.size)flush()});
 async function initStore(){
@@ -390,9 +410,9 @@ function renderLib(){
  if(filt.startsWith('fd:')&&!FD())filt='all';
  renderNav();$$('[data-f]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===filt));
  const q=$('#q').value.trim().toLowerCase(),fd=FD();
- const list=Object.values(S.nbs).filter(nb=>(filt==='trash'?nb.trash:!nb.trash)&&(filt!=='fav'||nb.fav)&&(filt!=='board'||nb.o==='inf')&&(!fd||nb.fd===fd.id)&&(filt!=='all'||q||!fdOf(nb))&&(!q||nb.t.toLowerCase().includes(q)||nbText(nb).toLowerCase().includes(q))).sort((a,b)=>b.u-a.u);
+ const list=Object.values(S.nbs).filter(nb=>(filt==='trash'?nb.trash:!nb.trash)&&(filt!=='fav'||nb.fav)&&(filt!=='recent'||nb.ro)&&(filt!=='board'||nb.o==='inf')&&(!fd||nb.fd===fd.id)&&(filt!=='all'||q||!fdOf(nb))&&(!q||nb.t.toLowerCase().includes(q)||nbText(nb).toLowerCase().includes(q))).sort((a,b)=>filt==='recent'?b.ro-a.ro:b.u-a.u).slice(0,filt==='recent'?24:1e9);
  const folders=filt==='all'?fdList().filter(f=>!q||f.t.toLowerCase().includes(q)):[];
- $('#lh').textContent=fd?fd.t:{all:'Dokumen',fav:'Favorit',board:'Papan',trash:'Sampah'}[filt];
+ $('#lh').textContent=fd?fd.t:{all:'Dokumen',recent:'Terakhir dibuka',fav:'Favorit',board:'Papan',trash:'Sampah'}[filt];
  $('#upBtn').hidden=$('#fdMenuBtn').hidden=!fd;
  $('#q').placeholder=fd?'Cari di folder ini':'Cari judul atau isi teks';
  $('#newBtn').hidden=filt==='trash';$('#emptyTrash').hidden=filt!=='trash'||!list.length;
@@ -403,12 +423,14 @@ function renderLib(){
  const cards=list.map(nb=>{const f=showFd&&fdOf(nb);return `<div class="nb" data-id="${esc(nb.id)}">
   <button class="cover${nb.o==='l'||nb.o==='inf'?' land':''}${nb.o==='inf'?' board':''}" style="--cv:${esc(nb.cv)}" data-open aria-label="Buka ${esc(nb.t)}">${nb.o==='inf'?`<canvas data-th="${esc(nb.id)}"></canvas>`:`<span class="lab">${esc(nb.t)}</span>`}${nb.fav?`<span class="star">${ico('star')}</span>`:''}</button>
   <div class="meta"><div><b>${nb.demo?'✦ ':''}${esc(nb.t)}</b><small>${nb.o==='inf'?(nb.pages.length>1?nb.pages.length+' papan':'Papan'):nb.pages.length+' hlm'} · ${fmtD(nb.u)}${f?' · '+esc(f.t):''}</small></div><button class="ib" data-menu aria-label="Opsi ${esc(nb.t)}">${DOTS}</button></div></div>`}).join('');
- const emp=fd?(q?'Tidak ada yang cocok di folder ini.':'Folder ini masih kosong. Buat buku baru di sini, atau pindahkan buku lewat menu ⋯ → Pindah ke folder.'):{all:q?'Tidak ada yang cocok.':'',fav:'Belum ada favorit. Tandai lewat menu ⋯.',board:'Belum ada papan. Pilih "Papan tak terbatas" saat membuat baru.',trash:'Sampah kosong.'}[filt];
+ const emp=fd?(q?'Tidak ada yang cocok di folder ini.':'Folder ini masih kosong. Buat buku baru di sini, atau pindahkan buku lewat menu ⋯ → Pindah ke folder.'):{all:q?'Tidak ada yang cocok.':'',recent:'Belum ada buku yang dibuka.',fav:'Belum ada favorit. Tandai lewat menu ⋯.',board:'Belum ada papan. Pilih "Papan tak terbatas" saat membuat baru.',trash:'Sampah kosong.'}[filt];
  $('#grid').innerHTML=((filt==='all'||filt==='board'||fd)&&!q?`<button class="add" id="addNb"><span>${ico('plus').replace('class="i"','class="i" style="width:34px;height:34px"')}Baru</span></button>`:'')+fcards+cards+(list.length||folders.length||!emp?'':`<p class="empty">${emp}</p>`);
  $('#grid').querySelectorAll('[data-th]').forEach(cv=>{const nb=S.nbs[cv.dataset.th],pg=nb&&S.pages[nb.pages[0]];if(!pg)return;const t=renderPageSync(pg,1,360);cv.replaceWith(t)});
  $('#demoNote').hidden=!list.some(n=>n.demo);
 }
 $('#q').addEventListener('input',renderLib);
+function applyLibView(){const l=cfg.lib==='list';$('#grid').classList.toggle('list',l);$('#viewBtn').innerHTML=l?'<svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>':'<svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>';$('#viewBtn').setAttribute('aria-label',l?'Tampilan grid':'Tampilan list')}
+$('#viewBtn').addEventListener('click',()=>{cfg.lib=cfg.lib==='list'?'grid':'list';saveCfg();applyLibView()});applyLibView();
 $('.side nav').addEventListener('click',e=>{if(e.target.closest('#addFd'))return folderDialog();const b=e.target.closest('[data-f]');if(b){if(filt!==b.dataset.f)$('#q').value='';setFilt(b.dataset.f)}});
 $('#upBtn').addEventListener('click',()=>{$('#q').value='';setFilt('all')});
 $('#fdMenuBtn').addEventListener('click',()=>{const f=FD();if(f)fdMenu(f)});
@@ -559,20 +581,27 @@ const inval=it=>{PC.delete(it);BC.delete(it)};
 function strokeGeo(it){
  const p=it.p,n=p.length/3;
  if(it.k==='hl'||it.k==='ball'||it.sh){const P=new Path2D();trace(P,it);return{one:P}}
- const f=it.k==='brush'?q=>.12+1.7*q*q:q=>.5+.75*q,B=new Map();let px=p[0],py=p[1];
- for(let i=1;i<n;i++){const x=p[i*3],y=p[i*3+1],last=i===n-1,mx=last?x:(x+p[i*3+3])/2,my=last?y:(y+p[i*3+4])/2,df=it.k==='fountain'?.82+.36*Math.abs(Math.sin(Math.atan2(my-py,mx-px)-.785)):1,fq=Math.round(f((p[i*3-1]+p[i*3+2])/2)*df*24)/24;
+ const f=it.k==='brush'?q=>.12+1.7*q*q:it.k==='pencil'?q=>.45+.7*q:q=>.5+.75*q,tp=it.tp||0,T=4+12*tp,B=new Map();let px=p[0],py=p[1];
+ for(let i=1;i<n;i++){const x=p[i*3],y=p[i*3+1],last=i===n-1,mx=last?x:(x+p[i*3+3])/2,my=last?y:(y+p[i*3+4])/2,df=it.k==='fountain'?.82+.36*Math.abs(Math.sin(Math.atan2(my-py,mx-px)-.785)):1,e=Math.min(i-1,n-1-i),tf=tp?1-tp*.85*Math.max(0,1-e/T):1,fq=Math.round(f((p[i*3-1]+p[i*3+2])/2)*df*tf*24)/24;
   let P=B.get(fq);if(!P){P=new Path2D();B.set(fq,P)}P.moveTo(px,py);P.quadraticCurveTo(x,y,mx,my);px=mx;py=my}
  return{b:[...B]};
 }
+/* tekstur grafit untuk pensil */
+const GRAIN=(()=>{const cv=document.createElement('canvas');cv.width=cv.height=64;const c=cv.getContext('2d'),d=c.createImageData(64,64);for(let i=0;i<d.data.length;i+=4){const v=Math.random();d.data[i+3]=v<.2?0:Math.round(110+145*v)}c.putImageData(d,0,0);return cv})();
+const GP=new WeakMap();
+function grainPat(c,col){let m=GP.get(c);if(!m){m=new Map();GP.set(c,m)}let pt=m.get(col);if(!pt){const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');x.drawImage(GRAIN,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,64,64);pt=c.createPattern(cv,'repeat');m.set(col,pt)}return pt}
 function drawStroke(c,it,nc){
  const p=it.p,n=p.length/3;if(!n)return;
- c.lineCap='round';c.lineJoin='round';c.strokeStyle=c.fillStyle=inkC(it.c);
- if(n===1){if(it.k==='hl'){c.save();c.globalAlpha=.42;c.beginPath();c.arc(p[0],p[1],it.w/2,0,7);c.fill();c.restore()}else{c.beginPath();c.arc(p[0],p[1],it.w*(it.k==='ball'?.5:.45+.4*p[2]),0,7);c.fill()}return}
+ c.lineCap='round';c.lineJoin='round';const col=inkC(it.c),pen=it.k==='pencil',op=it.op||1;c.strokeStyle=c.fillStyle=col;
+ if(n===1){c.save();if(it.k==='hl')c.globalAlpha=.42;else if(op<1)c.globalAlpha=op;if(pen)c.fillStyle=grainPat(c,col);c.beginPath();c.arc(p[0],p[1],it.k==='hl'?it.w/2:it.w*(it.k==='ball'?.5:.45+.4*p[2]),0,7);c.fill();c.restore();return}
  let g=nc?null:PC.get(it);if(!g){g=strokeGeo(it);if(!nc)PC.set(it,g)}
  if(it.k==='hl'){c.save();c.globalAlpha=.42;c.globalCompositeOperation=DARKP?'source-over':'multiply';c.lineWidth=it.w;c.lineCap=it.sh?'butt':'round';c.stroke(g.one);c.restore();return}
- if(g.one){c.lineWidth=it.w;if(it.fc){c.save();c.globalAlpha=.22;c.fillStyle=it.fc;c.fill(g.one);c.restore()}c.stroke(g.one);if(it.ar)arrowHead(c,it);return}
- if(!nc&&LOD<.7){if(!g.lo){g.lo=new Path2D();trace(g.lo,it)}c.lineWidth=it.w*(it.k==='brush'?.63:.91);c.stroke(g.lo);return}
- for(const [fq,P] of g.b){c.lineWidth=it.w*fq;c.stroke(P)}
+ c.save();if(op<1)c.globalAlpha=op;if(pen)c.strokeStyle=grainPat(c,col);
+ if(it.ds)c.setLineDash(it.ds==='o'?[.01,it.w*2.4]:[it.w*3.2,it.w*2.6]);
+ if(g.one){c.lineWidth=it.w;if(it.fc){c.save();c.globalAlpha=.22*op;c.fillStyle=it.fc;c.fill(g.one);c.restore()}c.stroke(g.one);if(it.ar){c.setLineDash([]);arrowHead(c,it)}c.restore();return}
+ if(it.ds||op<1||(!nc&&LOD<.7)){if(!g.lo){g.lo=new Path2D();trace(g.lo,it)}c.lineWidth=it.w*(it.k==='brush'?.63:pen?.8:.91);if(pen)c.globalAlpha=op*.8;c.stroke(g.lo);c.restore();return}
+ for(const [fq,P] of g.b){c.lineWidth=it.w*fq;if(pen)c.globalAlpha=Math.min(.95,Math.max(.35,.4+.55*(fq-.4)));c.stroke(P)}
+ c.restore();
 }
 function arrowHead(c,it){const p=it.p,n=p.length/3;if(n<2)return;const x=p[(n-1)*3],y=p[(n-1)*3+1],px=p[(n-2)*3],py=p[(n-2)*3+1],a=Math.atan2(y-py,x-px),L=Math.max(14,it.w*5);c.beginPath();c.moveTo(x-L*Math.cos(a-.45),y-L*Math.sin(a-.45));c.lineTo(x,y);c.lineTo(x-L*Math.cos(a+.45),y-L*Math.sin(a+.45));c.stroke()}
 const mctx=document.createElement('canvas').getContext('2d');
@@ -846,6 +875,7 @@ live.addEventListener('pointerdown',e=>{
   const P=t==='hl'?cfg.hl:cfg.pen;
   act={type:'draw',id:e.pointerId,st:now(),lx:x,ly:y,sx:x,sy:y,lt:e.timeStamp,v:0,snapped:false,it:{t:'s',k:t==='hl'?'hl':t==='shape'?'ball':cfg.pen.kind,c:P.cs[P.ci],w:+(P.ws[P.wi]*MM).toFixed(2),p:[+x.toFixed(1),+y.toFixed(1),+pr.toFixed(2)]}};
   if(t==='hl'&&cfg.hl.straight)act.straight=true;
+  if(t!=='hl'){const pe=cfg.pen;if(t==='pen'&&pe.sharp&&act.it.k!=='ball')act.it.tp=+pe.sharp.toFixed(2);if(pe.op<1)act.it.op=+pe.op.toFixed(2);if(pe.ds)act.it.ds=pe.ds}
   armHold();drawLive();
  }else if(t==='er'){pushHist();act={type:'erase',id:e.pointerId,changed:false};eraseAt(x,y)}
  else if(t==='lasso'){
@@ -867,6 +897,7 @@ function addPt(ev){
  const sm=a.straight?0:cfg.smooth*.62;if(sm){x=a.sx+(x-a.sx)*(1-sm);y=a.sy+(y-a.sy)*(1-sm)}a.sx=x;a.sy=y;
  const d=Math.hypot(x-a.lx,y-a.ly);if(d<.7/V.s)return;
  let pr;if(ev.pointerType==='pen'){pr=ev.pressure||.5;const tl=Math.min(1,Math.hypot(ev.tiltX||0,ev.tiltY||0)/60);if(tl&&(a.it.k==='brush'||a.it.k==='fountain'))pr=Math.min(1,pr*(1+(a.it.k==='brush'?.9:.3)*tl));a.pp=a.pp==null?pr:a.pp*.55+pr*.45;pr=a.pp}
+ if(a.it.k!=='hl'&&a.it.k!=='ball')pr=clamp(.5+(pr-.5)*cfg.pen.sens*2,.05,1);
  else{const dt=Math.max(1,ev.timeStamp-a.lt),sp=d*V.s/dt,tg=clamp(1.08-sp*.32,.22,1);a.v=a.v?a.v*.75+tg*.25:tg;pr=a.v}
  const pt=[+x.toFixed(1),+y.toFixed(1),+pr.toFixed(2)];
  if(a.straight){a.it.p=[a.it.p[0],a.it.p[1],a.it.p[2],...pt];a.it.sh=1}else a.it.p.push(...pt);
@@ -938,8 +969,8 @@ function setTool(t){
  cfg.tool=t;saveCfg();$$('.tl').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));renderQuick();drawLive();
 }
 $('#tools').addEventListener('click',e=>{const b=e.target.closest('.tl');if(!b)return;const t=b.dataset.t;if(t===cfg.tool&&t!=='img'){togglePop(t,b);return}closePop();setTool(t)});
-const PEN_K=[['fountain','Pena tinta'],['ball','Pulpen'],['brush','Kuas']];
-const PKI={fountain:'<path d="M12 3l5 8-5 10-5-10z"/><path d="M12 11v4"/>',ball:'<path d="M5 19l1.5-5L16 4.5 19.5 8 10 17.5z"/><path d="M14 6.5L17.5 10"/>',brush:'<path d="M14 4l6 6-7 7-6-6z"/><path d="M7 11c-3 1-3 4-4 9 5-1 8-1 9-4"/>'};
+const PEN_K=[['fountain','Pena tinta'],['ball','Pulpen'],['brush','Kuas'],['pencil','Pensil']];
+const PKI={pencil:'<path d="M4 20l1.5-5.5L15.5 4.5l4 4-10 10z"/><path d="M5.5 14.5l4 4"/><path d="M13 7l4 4"/>',fountain:'<path d="M12 3l5 8-5 10-5-10z"/><path d="M12 11v4"/>',ball:'<path d="M5 19l1.5-5L16 4.5 19.5 8 10 17.5z"/><path d="M14 6.5L17.5 10"/>',brush:'<path d="M14 4l6 6-7 7-6-6z"/><path d="M7 11c-3 1-3 4-4 9 5-1 8-1 9-4"/>'};
 const GEAR='<button class="pk" data-gear aria-label="Pengaturan alat" title="Pengaturan alat"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>';
 function renderQuick(){
  const t=cfg.tool,q=$('#quick');let h='';const S_='<span class="sep"></span>';
@@ -973,7 +1004,7 @@ function buildPop(t){
  let h='';
  const palette=(P,list)=>`<h4>Warna</h4><div class="pal">${list.map(c=>`<button data-pc="${c}" style="--c:${c}" aria-pressed="${c===P.cs[P.ci]}" aria-label="${c}"></button>`).join('')}<label aria-label="Warna khusus"><input type="color" data-cc value="${P.cs[P.ci]}"></label></div>`;
  const range=(P,min,max,step)=>`<h4>Ketebalan (preset ${P.wi+1} dari 3)</h4><div class="rng"><input type="range" data-w min="${min}" max="${max}" step="${step}" value="${P.ws[P.wi]}" aria-label="Ketebalan"><output>${fmtMM(P.ws[P.wi])}</output></div><canvas class="prev" data-prev></canvas>`;
- if(t==='pen'||t==='shape')h=`${t==='shape'?'<h4>Bentuk otomatis</h4><p style="margin:0 0 6px;font-size:14px;color:var(--mut)">Gambar lingkaran, kotak, segitiga, atau garis — akan dirapikan otomatis. Memakai warna & ketebalan pena.</p><div class="row"><span>Isi warna transparan</span><button class="tg" data-tg="fill" aria-pressed="'+cfg.shp.fill+'" aria-label="Isi warna"></button></div><div class="row"><span>Garis jadi panah</span><button class="tg" data-tg="arrow" aria-pressed="'+cfg.shp.arrow+'" aria-label="Panah"></button></div>':''}<h4>Jenis pena</h4><div class="seg">${PEN_K.map(([k,n])=>`<button data-k="${k}" aria-pressed="${cfg.pen.kind===k}">${n}</button>`).join('')}</div><h4>Penghalus tulisan</h4><div class="rng"><input type="range" data-sm min="0" max="100" step="5" value="${Math.round(cfg.smooth*100)}" aria-label="Penghalus tulisan"><output>${Math.round(cfg.smooth*100)}%</output></div><div class="row"><span>Prediksi goresan (tinta tanpa jeda)</span><button class="tg" data-tg="predict" aria-pressed="${cfg.predict}" aria-label="Prediksi goresan"></button></div>${range(cfg.pen,.1,3,.05)}${palette(cfg.pen,PAL)}`;
+ if(t==='pen'||t==='shape')h=`${t==='shape'?'<h4>Bentuk otomatis</h4><p style="margin:0 0 6px;font-size:14px;color:var(--mut)">Gambar lingkaran, kotak, segitiga, atau garis — akan dirapikan otomatis. Memakai warna & ketebalan pena.</p><div class="row"><span>Isi warna transparan</span><button class="tg" data-tg="fill" aria-pressed="'+cfg.shp.fill+'" aria-label="Isi warna"></button></div><div class="row"><span>Garis jadi panah</span><button class="tg" data-tg="arrow" aria-pressed="'+cfg.shp.arrow+'" aria-label="Panah"></button></div>':''}<h4>Jenis pena</h4><div class="seg">${PEN_K.map(([k,n])=>`<button data-k="${k}" aria-pressed="${cfg.pen.kind===k}">${n}</button>`).join('')}</div>${t==='pen'?`<h4>Ketajaman ujung</h4><div class="rng"><input type="range" data-tps min="0" max="100" step="5" value="${Math.round(cfg.pen.sharp*100)}" aria-label="Ketajaman ujung"><output>${Math.round(cfg.pen.sharp*100)}%</output></div><h4>Sensitivitas tekanan</h4><div class="rng"><input type="range" data-sens min="0" max="100" step="5" value="${Math.round(cfg.pen.sens*100)}" aria-label="Sensitivitas tekanan"><output>${Math.round(cfg.pen.sens*100)}%</output></div>`:''}<h4>Opasitas</h4><div class="rng"><input type="range" data-op min="10" max="100" step="5" value="${Math.round(cfg.pen.op*100)}" aria-label="Opasitas"><output>${Math.round(cfg.pen.op*100)}%</output></div><h4>Pola garis</h4><div class="seg">${[['','Solid'],['d','Putus-putus'],['o','Titik-titik']].map(([k,n])=>`<button data-ds="${k}" aria-pressed="${cfg.pen.ds===k}">${n}</button>`).join('')}</div><h4>Penghalus tulisan</h4><div class="rng"><input type="range" data-sm min="0" max="100" step="5" value="${Math.round(cfg.smooth*100)}" aria-label="Penghalus tulisan"><output>${Math.round(cfg.smooth*100)}%</output></div><div class="row"><span>Prediksi goresan (tinta tanpa jeda)</span><button class="tg" data-tg="predict" aria-pressed="${cfg.predict}" aria-label="Prediksi goresan"></button></div>${range(cfg.pen,.1,3,.05)}${palette(cfg.pen,PAL)}`;
  else if(t==='hl')h=`${range(cfg.hl,1,15,.5)}<div class="row"><span>Luruskan otomatis</span><button class="tg" data-tg="hlauto" aria-pressed="${cfg.hl.auto}" aria-label="Luruskan stabilo otomatis"></button></div><div class="row"><span>Selalu garis lurus</span><button class="tg" data-tg="straight" aria-pressed="${cfg.hl.straight}" aria-label="Stabilo selalu lurus"></button></div>${palette(cfg.hl,HPAL)}`;
  else if(t==='er')h=`<h4>Mode</h4><div class="seg"><button data-em="stroke" aria-pressed="${cfg.er.mode==='stroke'}">Per goresan</button><button data-em="precise" aria-pressed="${cfg.er.mode==='precise'}">Presisi</button></div><div class="row" style="margin-top:8px"><span>Hapus stabilo saja</span><button class="tg" data-tg="erhl" aria-pressed="${cfg.er.hl}" aria-label="Hapus stabilo saja"></button></div><h4>Ukuran (preset ${cfg.er.wi+1})</h4><div class="rng"><input type="range" data-w min="1" max="30" step="1" value="${cfg.er.ws[cfg.er.wi]}" aria-label="Ukuran penghapus"><output>${fmtMM(cfg.er.ws[cfg.er.wi])}</output></div><button class="mi red" data-clear style="margin-top:10px">${ico('clear')}Hapus seluruh isi halaman</button>`;
  else if(t==='text')h=`<h4>Huruf</h4><div class="seg">${[['sans','Sans'],['hand','Tulisan'],['serif','Serif'],['mono','Mono']].map(([k,n])=>`<button data-f="${k}" aria-pressed="${cfg.tx.f===k}" style="font-family:${FONTS[k].replace(/"/g,"'")}">${n}</button>`).join('')}</div><h4>Ukuran (preset ${cfg.tx.si+1})</h4><div class="rng"><input type="range" data-ts min="10" max="72" step="1" value="${cfg.tx.ss[cfg.tx.si]}" aria-label="Ukuran teks"><output>${cfg.tx.ss[cfg.tx.si]} pt</output></div>${palette(cfg.tx,PAL)}`;
@@ -982,13 +1013,15 @@ function buildPop(t){
  else if(t==='lasso')h=`<p style="margin:0;font-size:14px;color:var(--mut)">Lingkari tulisan, teks, atau gambar. Lalu geser untuk memindah, tarik titik sudut untuk mengubah ukuran, atau pakai tombol untuk hapus, salin, duplikat, dan ganti warna.</p>`;
  pop.innerHTML=h;
  const P=t==='hl'?cfg.hl:t==='er'?cfg.er:t==='text'?cfg.tx:t==='note'?cfg.nt:cfg.pen;
- const prev=()=>{const cv=pop.querySelector('[data-prev]');if(!cv)return;const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;const c=cv.getContext('2d');c.scale(d,d);c.fillStyle='#fff';c.fillRect(0,0,r.width,r.height);const sc=(V.s||.5)*1.2;c.translate(16,r.height/2);c.scale(sc,sc);const L=(r.width-32)/sc,pts=[];for(let i=0;i<=40;i++){const x=i/40*L;pts.push(x,Math.sin(i/40*Math.PI*2)*8/sc,+(.3+.6*Math.sin(i/40*Math.PI)).toFixed(2))}drawStroke(c,{t:'s',k:t==='hl'?'hl':t==='shape'?'ball':cfg.pen.kind,c:P.cs[P.ci],w:P.ws[P.wi]*MM,p:pts},1)};
+ const prev=()=>{const cv=pop.querySelector('[data-prev]');if(!cv)return;const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;const c=cv.getContext('2d');c.scale(d,d);c.fillStyle='#fff';c.fillRect(0,0,r.width,r.height);const sc=(V.s||.5)*1.2;c.translate(16,r.height/2);c.scale(sc,sc);const L=(r.width-32)/sc,pts=[];for(let i=0;i<=40;i++){const x=i/40*L;pts.push(x,Math.sin(i/40*Math.PI*2)*8/sc,+(.3+.6*Math.sin(i/40*Math.PI)).toFixed(2))}drawStroke(c,{t:'s',k:t==='hl'?'hl':t==='shape'?'ball':cfg.pen.kind,c:P.cs[P.ci],w:P.ws[P.wi]*MM,p:pts,...(t==='hl'?{}:{tp:t==='shape'?0:cfg.pen.sharp,op:cfg.pen.op,ds:cfg.pen.ds})},1)};
  requestAnimationFrame(prev);
  pop.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{cfg.pen.kind=b.dataset.k;pop.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));saveCfg();prev()});
  pop.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{P.cs[P.ci]=b.dataset.pc;pop.querySelectorAll('[data-pc]').forEach(x=>x.setAttribute('aria-pressed',x===b));saveCfg();renderQuick();prev()});
  const cc=pop.querySelector('[data-cc]');if(cc)cc.oninput=()=>{P.cs[P.ci]=cc.value;saveCfg();renderQuick();prev()};
  const w=pop.querySelector('[data-w]');if(w)w.oninput=()=>{P.ws[P.wi]=+w.value;w.nextElementSibling.textContent=fmtMM(w.value);saveCfg();prev();if(t==='er')drawLive()};
  const sm=pop.querySelector('[data-sm]');if(sm)sm.oninput=()=>{cfg.smooth=+sm.value/100;sm.nextElementSibling.textContent=sm.value+'%';saveCfg()};
+ for(const [sel,key] of [['[data-tps]','sharp'],['[data-sens]','sens'],['[data-op]','op']]){const el=pop.querySelector(sel);if(el)el.oninput=()=>{cfg.pen[key]=+el.value/100;el.nextElementSibling.textContent=el.value+'%';saveCfg();prev()}}
+ pop.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{cfg.pen.ds=b.dataset.ds;pop.querySelectorAll('[data-ds]').forEach(x=>x.setAttribute('aria-pressed',x===b));saveCfg();prev()});
  const ts=pop.querySelector('[data-ts]');if(ts)ts.oninput=()=>{cfg.tx.ss[cfg.tx.si]=+ts.value;ts.nextElementSibling.textContent=ts.value+' pt';saveCfg()};
  pop.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{cfg.tx.f=b.dataset.f;pop.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));saveCfg()});
  pop.querySelectorAll('[data-em]').forEach(b=>b.onclick=()=>{cfg.er.mode=b.dataset.em;pop.querySelectorAll('[data-em]').forEach(x=>x.setAttribute('aria-pressed',x===b));saveCfg();renderQuick()});
@@ -999,7 +1032,7 @@ function clearPage(){const pg=PG();if(!pg.items.length)return;pushHist();pg.item
 
 /* ---------- halaman ---------- */
 function clampPage(){const nb=NB();cur.pi=clamp(cur.pi,0,nb.pages.length-1)}
-function updPg(){const nb=NB();$('#pno').textContent=`${cur.pi+1} / ${nb.pages.length}`;$('#prev').disabled=cur.pi<=0;$('#next').disabled=cur.pi>=nb.pages.length-1;updUndo()}
+function updPg(){const nb=NB();sideSync();$('#pno').textContent=`${cur.pi+1} / ${nb.pages.length}`;$('#prev').disabled=cur.pi<=0;$('#next').disabled=cur.pi>=nb.pages.length-1;updUndo()}
 function goPage(i){const nb=NB();if(i<0||i>=nb.pages.length)return;commitText();clearSel();if(INF(PG())){if(i===cur.pi)return;cur.pi=i;updPg();fit();return}
  if(FLIP()){if(i===cur.pi)return;flipAnim(i>cur.pi?1:-1);cur.pi=i;updPg();fit();drawBase();drawLive();return}const o=pageOffs(),gx=V.x-o[cur.pi].x*V.s;cur.pi=i;V.x=gx+o[i].x*V.s;V.y=58;clampView();updPg();redraw()}
 $('#prev').onclick=()=>goPage(cur.pi-1);$('#next').onclick=()=>goPage(cur.pi+1);
@@ -1014,6 +1047,17 @@ function thumbsSheet(){
  });
 }
 $('#pno').onclick=thumbsSheet;
+/* sidebar thumbnail halaman */
+let sdT=0;const tside=$('#tside');
+function sideOpen(){return !tside.hidden}
+function sideRender(){const nb=NB();if(!nb||!sideOpen())return;tside.innerHTML=nb.pages.map((id,i)=>`<button data-i="${i}" aria-current="${i===cur.pi}" aria-label="Halaman ${i+1}"><span data-st="${i}"></span>${i+1}</button>`).join('')+`<button class="tadd" data-add aria-label="Tambah halaman">${ico('plus')}</button>`;
+ nb.pages.forEach((id,i)=>{const pg=S.pages[id];if(!pg)return;const cv=renderPageSync(pg,.15,180);const ph=tside.querySelector(`[data-st="${i}"]`);if(ph)ph.replaceWith(cv)})}
+function sideSync(){if(!sideOpen())return;const nb=NB();if(!nb)return;if(tside.querySelectorAll('[data-i]').length!==nb.pages.length){sideRender();return}tside.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===cur.pi));const c=tside.querySelector(`[data-i="${cur.pi}"]`);c&&c.scrollIntoView({block:'nearest'})}
+function sideDirty(pg){if(!sideOpen())return;clearTimeout(sdT);sdT=setTimeout(()=>{const nb=NB();if(!nb)return;const i=nb.pages.indexOf(pg.id);const b=tside.querySelector(`[data-i="${i}"]`);if(!b||!S.pages[pg.id])return;const old=b.querySelector('canvas');const cv=renderPageSync(S.pages[pg.id],.15,180);old?old.replaceWith(cv):b.prepend(cv)},700)}
+function sideSet(on){tside.hidden=!on;stage.classList.toggle('ts',on);$('#sideBtn').setAttribute('aria-pressed',on);if(on)sideRender()}
+$('#sideBtn').onclick=()=>{cfg.side=!sideOpen();saveCfg();sideSet(cfg.side)};
+tside.addEventListener('pointerdown',e=>e.stopPropagation());
+tside.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.add!=null){addPage(NB().pages.length-1);return}goPage(+b.dataset.i)});
 function templateSheet(){
  const pg=PG(),st={paper:pg.paper,pc:pg.pc,sz:pg.sz||'a4'};
  openSheet(`<h3>Template halaman</h3>${tplPicker(st.paper,st.pc)}${INF(pg)?'':'<h4>Ukuran kertas</h4>'+sizeSeg(st.sz)}<label class="chk"><input type="checkbox" id="allp"> Terapkan ke semua halaman</label><div class="acts"><button class="sec" data-x>Batal</button><button class="pri" data-ok>Terapkan</button></div>`,s=>{
@@ -1075,7 +1119,7 @@ async function exportPDF(){
 }
 
 /* ---------- buka/tutup buku ---------- */
-function openNb(id){const nb=S.nbs[id];if(!nb)return;if(!nb.pages.length){const pg=newPage(nb);nb.pages.push(pg.id);touchPg(pg)}cur={nb:id,pi:0};$('#lib').hidden=true;$('#ed').hidden=false;$('#ttl').textContent=nb.t;sel=null;$('#selbar').hidden=true;setTool(cfg.tool==='img'?'pen':cfg.tool);updPg();W=0;requestAnimationFrame(()=>{resize();fit()})}
+function openNb(id){const nb=S.nbs[id];if(!nb)return;if(!nb.pages.length){const pg=newPage(nb);nb.pages.push(pg.id);touchPg(pg)}cur={nb:id,pi:0};nb.ro=now();push('nb',nb.id);sideSet(!!cfg.side&&innerWidth>560);$('#lib').hidden=true;$('#ed').hidden=false;$('#ttl').textContent=nb.t;sel=null;$('#selbar').hidden=true;setTool(cfg.tool==='img'?'pen':cfg.tool);updPg();W=0;requestAnimationFrame(()=>{resize();fit()})}
 function closeNb(){commitText();closePop();clearSel();cur={nb:null,pi:0};$('#ed').hidden=true;$('#lib').hidden=false;renderLib()}
 $('#back').onclick=closeNb;
 window.addEventListener('resize',()=>{if(!$('#ed').hidden)R=stage.getBoundingClientRect()});
