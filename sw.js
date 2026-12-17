@@ -1,6 +1,6 @@
-// Service worker Tinta: membuat aplikasi tetap bisa dibuka tanpa internet.
+// Service worker NoteFlow: membuat aplikasi tetap bisa dibuka tanpa internet.
 // Ganti angka versi setiap kali kamu mengubah file, supaya cache lama dibuang.
-const VERSION = 'tinta-v5';
+const VERSION = 'noteflow-v6';
 const CORE = [
   './',
   './index.html',
@@ -10,7 +10,7 @@ const CORE = [
   './maskable-512.png'
 ];
 const EXTRA = [
-  'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap',
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Caveat:wght@500;700&display=swap',
   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
 ];
 

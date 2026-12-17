@@ -1,19 +1,37 @@
 {
-  "name": "Tinta — catatan tulisan tangan",
-  "short_name": "Tinta",
-  "description": "Catatan tulisan tangan dan papan tak terbatas untuk stylus.",
+  "name": "NoteFlow — Your Learning Space",
+  "short_name": "NoteFlow",
+  "description": "Buku catatan digital untuk belajar: tulisan tangan dengan stylus, papan tak terbatas, dan folder mata kuliah.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#eef0f3",
-  "theme_color": "#3462c4",
+  "background_color": "#F5F3EE",
+  "theme_color": "#171923",
   "lang": "id",
-  "categories": ["education", "productivity"],
+  "categories": [
+    "education",
+    "productivity"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

@@ -1,6 +1,8 @@
-# Tinta — aplikasi catatan pribadi
+# NoteFlow — Your Learning Space
 
-Tinta adalah aplikasi catatan tulisan tangan buatanmu sendiri: buku catatan, papan tak terbatas, pena peka tekanan, stabilo, laso, bentuk otomatis, catatan tempel, ekspor PNG/PDF, dan bisa dibuka **tanpa internet**.
+_(sebelumnya bernama Tinta)_
+
+NoteFlow adalah aplikasi catatan tulisan tangan buatanmu sendiri: buku catatan, papan tak terbatas, pena peka tekanan, stabilo, laso, bentuk otomatis, catatan tempel, ekspor PNG/PDF, dan bisa dibuka **tanpa internet**.
 
 ## Isi folder
 
@@ -50,6 +52,13 @@ Paling gampang pakai laptop atau PC, tapi bisa juga dari tablet (buka github.com
    Ikuti juga petunjuk di zip itu soal file `assetlinks.json` supaya bilah alamat tidak muncul.
 
 ---
+
+## Baru di v6: NoteFlow
+
+- Nama aplikasi menjadi **NoteFlow** dengan logo **N** ungu.
+- Warna mengikuti sistem desain NoteFlow: Midnight Navy `#171923`, Warm Ivory `#F5F3EE`, Soft Lavender `#9A87D7`, Sage Green `#82A99B`. Huruf: Manrope (judul) dan Inter (teks).
+- Data lama **tetap aman**: penyimpanan di perangkat dan file cadangan lama (`tinta-cadangan-….json`) tetap bisa dibuka. Cadangan baru bernama `noteflow-cadangan-….json`.
+- Ikon di layar utama baru berganti setelah Chrome memperbarui aplikasinya (bisa beberapa jam). Untuk langsung ganti: cadangkan dulu, hapus pintasan, lalu install ulang dari alamat yang sama.
 
 ## Baru di v5
 

@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Tinta</title>
-<meta name="theme-color" content="#3462c4">
+<title>NoteFlow</title>
+<meta name="theme-color" content="#171923">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Tinta">
+<meta name="apple-mobile-web-app-title" content="NoteFlow">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Caveat:wght@500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#121418);--bar:light-dark(#ffffff,#1c1f25);--ink:light-dark(#1b1d22,#eceef2);--mut:light-dark(#646a78,#9aa1ae);--line:light-dark(#e2e5ea,#2d3139);--acc:#2f6bff;--hdr:light-dark(#3462c4,#1d3263);--acc2:light-dark(#e5ecff,#22304f);--hot:#ff7a1a;--r:14px}
+:root{color-scheme:light dark;--bg:light-dark(#F5F3EE,#121319);--bar:light-dark(#ffffff,#1d1f2a);--ink:light-dark(#171923,#ecebf2);--mut:light-dark(#6b6878,#a4a1b2);--line:light-dark(#e6e2da,#2e3040);--acc:light-dark(#6E5BC0,#a897e6);--hdr:light-dark(#171923,#0d0e14);--acc2:light-dark(#ECE7FA,#2c2747);--sage:#82A99B;--hot:#ff7a1a;--r:14px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:10px}
 button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
@@ -35,8 +35,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <style>
 #lib{height:100dvh;display:flex;flex-direction:column}
 .side{display:flex;align-items:center;gap:10px;padding:12px 16px 0;flex-wrap:wrap}
-.brand{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin-right:auto}
-.brand span{color:var(--acc)}
+.brand{display:flex;align-items:center;gap:8px;font:800 26px/1.05 Manrope,Inter,sans-serif;letter-spacing:-.03em;margin-right:auto}
+.brand .logo{width:34px;height:34px;flex:none}
+.lt h1,.sheet h3{font-family:Manrope,Inter,sans-serif;font-weight:800;letter-spacing:-.02em}
 .side nav{display:flex;gap:6px;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}
 .chip{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:99px;background:var(--bar);border:1px solid var(--line);font-size:14px;font-weight:600;flex:none;text-align:left}
 .chip svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -92,7 +93,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 </style>
 <section id="lib">
   <aside class="side">
-    <div class="brand">Tinta<span>.</span></div>
+    <div class="brand"><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="nfg" x1="150" y1="140" x2="362" y2="372" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#A996E0"/><stop offset="1" stop-color="#6E5BC0"/></linearGradient></defs><g fill="none" stroke-linecap="round" stroke-width="88"><path d="M150 392V140" stroke="#B7A6EC"/><path d="M150 140L362 372" stroke="url(#nfg)"/><path d="M362 372V120" stroke="#8B77D2"/></g></svg><span class="bt">NoteFlow</span></div>
     <nav aria-label="Rak">
       <button class="chip" data-f="all" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Dokumen</button>
       <button class="chip" data-f="recent" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Terakhir dibuka</button>
@@ -281,10 +282,10 @@ const PW=820,PH=1160,MM=PW/210;
 const SIZES={a4:[820,1160],letter:[843,1091],a5:[578,820]};
 const dims=p=>{const z=SIZES[p.sz]||SIZES.a4;return p.o==='l'?[z[1],z[0]]:[z[0],z[1]]};
 const INF=p=>p?.o==='inf';
-const FONTS={sans:'"Plus Jakarta Sans",system-ui,sans-serif',hand:'Caveat,cursive',serif:'Georgia,"Times New Roman",serif',mono:'ui-monospace,Menlo,Consolas,monospace'};
+const FONTS={sans:'Inter,"Plus Jakarta Sans",system-ui,sans-serif',hand:'Caveat,cursive',serif:'Georgia,"Times New Roman",serif',mono:'ui-monospace,Menlo,Consolas,monospace'};
 const PAPERS=[['blank','Polos'],['lined','Bergaris'],['grid','Kotak'],['dots','Titik'],['cornell','Cornell'],['music','Partitur']];
 const PCOL={w:['#ffffff','Putih'],y:['#fbf3d5','Kuning'],g:['#eef1f4','Abu'],d:['#1f2228','Gelap']};
-const COVERS=['#2f6bff','#e5383b','#12a37f','#f2a900','#7a4cff','#1b1d22','#ff5fa2','#00a6c8','#ff7a1a','#5b6170'];
+const COVERS=['#9A87D7','#171923','#82A99B','#D3A15F','#6E5BC0','#C9787F','#5B8DB8','#B9A89A','#4F6F64','#2f6bff'];
 const PAL=['#1b1d22','#5b6170','#a3a9b5','#ffffff','#e5383b','#ff7a1a','#f2a900','#ffd60a','#12a37f','#2fbf71','#00a6c8','#2f6bff','#1d3fbf','#7a4cff','#c142d1','#ff5fa2','#8a5a3c','#0f6b5c'];
 const NPAL=['#ffe680','#ffd08a','#ffc2d4','#e3c8ff','#bfe3ff','#c4f2d0','#e9ecf0','#ffffff'];
 const HPAL=['#ffe34d','#ffb340','#ff8fa3','#c9a2ff','#8fd3ff','#7ef0a0','#d4f36b','#ff6b6b','#b8bcc6'];
@@ -311,7 +312,7 @@ const saveCfg=()=>lsSet(LC,cfg);
 
 /* ---------- contoh awal ---------- */
 function makeDemo(){
- const nb={id:uid(),t:'Kalkulus — Limit',cv:'#2f6bff',paper:'lined',pc:'w',o:'p',pages:[],fav:true,u:now(),demo:1};
+ const nb={id:uid(),t:'Kalkulus — Limit',cv:'#9A87D7',paper:'lined',pc:'w',o:'p',pages:[],fav:true,u:now(),demo:1};
  const pr=(i,n)=>+(.45+.5*Math.sin(Math.PI*i/n)).toFixed(2);
  const par=[];for(let i=0;i<=40;i++){const t=-2.3+4.6*i/40;par.push(+(330+t*70).toFixed(1),+(720-40*t*t).toFixed(1),pr(i,40))}
  const ell=[];for(let i=0;i<=48;i++){const a=i/48*Math.PI*2;ell.push(+(150+44*Math.cos(a)).toFixed(1),+(262+20*Math.sin(a)).toFixed(1),.5)}
@@ -376,10 +377,10 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 function bkNote(){const el=$('#bkInfo'),t=lsGet('tinta.backup'),n=Object.keys(S.nbs).length;if(!n){el.textContent='';return}
  if(!t){el.textContent='Belum pernah dicadangkan.';el.className='bkinfo warn';return}
  const days=Math.floor((now()-t)/864e5);el.textContent='Cadangan terakhir: '+(days<1?'hari ini':days+' hari lalu');el.className='bkinfo'+(days>=7?' warn':'')}
-$('#bkBtn').onclick=()=>{flush();const data={app:'tinta',v:2,at:new Date().toISOString(),nbs:S.nbs,pages:S.pages,fds:S.fds};const blob=new Blob([JSON.stringify(data)],{type:'application/json'});saveFile(`tinta-cadangan-${today()}.json`,blob);lsSet('tinta.backup',now());bkNote()};
+$('#bkBtn').onclick=()=>{flush();const data={app:'tinta',v:2,at:new Date().toISOString(),nbs:S.nbs,pages:S.pages,fds:S.fds};const blob=new Blob([JSON.stringify(data)],{type:'application/json'});saveFile(`noteflow-cadangan-${today()}.json`,blob);lsSet('tinta.backup',now());bkNote()};
 $('#rsBtn').onclick=()=>$('#rsFile').click();
 $('#rsFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{let d;try{d=JSON.parse(r.result)}catch(err){toast('File cadangan tidak terbaca');return}
- if(!d||d.app!=='tinta'||!d.nbs||!d.pages){toast('Ini bukan file cadangan Tinta');return}
+ if(!d||d.app!=='tinta'||!d.nbs||!d.pages){toast('Ini bukan file cadangan NoteFlow');return}
  let a=0,u=0;for(const n of Object.values(d.nbs)){if(!n||!n.id||!Array.isArray(n.pages))continue;const l=S.nbs[n.id];if(!l){S.nbs[n.id]=n;a++;push('nb',n.id)}else if((n.u||0)>(l.u||0)){S.nbs[n.id]=n;u++;push('nb',n.id)}}
  for(const p of Object.values(d.pages)){if(!p||!p.id||!Array.isArray(p.items))continue;const l=S.pages[p.id];if(!l||(p.u||0)>(l.u||0)){S.pages[p.id]=p;push('pg',p.id)}}
  for(const f of Object.values(d.fds||{})){if(!f||!f.id||typeof f.t!=='string')continue;const l=S.fds[f.id];if(!l||(f.u||0)>(l.u||0)){S.fds[f.id]=f;push('fd',f.id)}}
@@ -389,7 +390,7 @@ $('#rsFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.va
 let installEv=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;$('#instBtn').hidden=false});
 $('#instBtn').onclick=async()=>{if(!installEv)return;installEv.prompt();try{await installEv.userChoice}catch(e){}installEv=null;$('#instBtn').hidden=true};
-window.addEventListener('appinstalled',()=>{$('#instBtn').hidden=true;toast('Tinta terpasang!')});
+window.addEventListener('appinstalled',()=>{$('#instBtn').hidden=true;toast('NoteFlow terpasang!')});
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn(e)));
 
 /* ---------- rak buku ---------- */
