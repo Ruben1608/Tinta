@@ -174,6 +174,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 #selbar{position:absolute;z-index:4;display:flex;align-items:center;gap:2px;background:var(--ink);color:var(--bar);border-radius:12px;padding:4px;box-shadow:0 8px 24px -8px rgba(0,0,0,.5);flex-wrap:wrap;max-width:calc(100% - 16px)}
 #selbar button{height:38px;padding:0 10px;font-size:14px;font-weight:600;border-radius:9px}
 #selbar button:hover{background:rgba(127,127,127,.25)}
+#selbar .aib{background:var(--acc);color:#fff;margin-right:2px}#selbar .aib:hover{background:var(--acc)}
 #selbar .dot{width:30px;padding:0;display:grid;place-items:center}
 #selbar .dot i{width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}
 .pgold{display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid var(--line)}
@@ -272,6 +273,39 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .sheet .mutp{margin:0 0 6px;color:var(--mut);font-size:14px}
 .sheet textarea{width:100%;min-height:200px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.5 Inter,sans-serif;padding:12px;resize:vertical}
 .sheet a.sec{display:inline-flex;align-items:center;text-decoration:none}
+#aiP{position:absolute;z-index:6;width:min(390px,calc(100% - 16px));max-height:min(72%,600px);display:flex;flex-direction:column;background:var(--bar);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px -12px rgba(0,0,0,.45);overflow:hidden;touch-action:pan-y;user-select:text;-webkit-user-select:text}
+#aiP.dock{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;max-height:64%}
+#aiP.mini .aipb,#aiP.mini .aipf{display:none}
+.aiph{display:flex;align-items:center;gap:4px;padding:6px 6px 6px 14px;background:var(--hdr);color:#fff;touch-action:none;user-select:none;cursor:grab;flex:none}
+.aiph b{flex:1;font:700 15px Manrope,Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aiph b i{font-style:normal;color:#c9bdf3}
+.aiph button{width:36px;height:36px;border-radius:9px;color:#fff;display:grid;place-items:center}.aiph button:hover{background:rgba(255,255,255,.12)}
+.aipb{overflow:auto;padding:12px 14px 6px;flex:1;min-height:0;overscroll-behavior:contain}
+.aipcrop{display:block;max-width:100%;max-height:96px;border-radius:10px;border:1px solid var(--line);background:#fff;margin:0 auto 10px;object-fit:contain}
+.aipchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.aipchips button{padding:8px 12px;border-radius:999px;background:var(--acc2);color:var(--acc);font-weight:600;font-size:13.5px}
+.aipchips button:disabled{opacity:.45}
+.aimsg{margin:10px 0;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.aimsg.u{margin-left:auto;max-width:86%;width:fit-content;background:var(--acc2);padding:7px 12px;border-radius:14px 14px 4px 14px}
+.aimsg.a p{margin:0 0 8px}.aimsg.a ul,.aimsg.a ol{margin:0 0 8px;padding-left:22px}.aimsg.a li{margin:2px 0}
+.aimsg.a h5{margin:12px 0 6px;font:700 15px Manrope,Inter,sans-serif}
+.aimsg.a code{font-size:.9em;background:var(--acc2);padding:1px 4px;border-radius:4px}
+.aimsg.a .katex-display{margin:8px 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.aimsg.a .tex{font-family:ui-monospace,monospace;font-size:.88em;color:var(--acc)}
+.aimsg.err{color:#d6303a;font-size:14px}
+.aimsg .aact{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.aimsg .aact button{font-size:13px;font-weight:600;padding:6px 10px;border-radius:9px;border:1px solid var(--line);color:var(--ink)}
+.aiload{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px;margin:10px 0}
+.aiload i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:aidot 1s infinite ease-in-out}.aiload i:nth-child(2){animation-delay:.15s}.aiload i:nth-child(3){animation-delay:.3s}
+@keyframes aidot{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.aipf{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line);flex:none}
+.aipf input{flex:1;min-width:0;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:15px}
+.aipf button{width:42px;height:42px;border-radius:12px;background:var(--acc);color:#fff;display:grid;place-items:center;flex:none}.aipf button:disabled{opacity:.4}
+.aipnote{font-size:12px;color:var(--mut);margin:8px 0 2px}
+.aipset p{margin:0 0 10px;font-size:14px;line-height:1.5}
+.aipset .pri,.aipset .sec{width:100%;margin-top:6px}
+.sheet label.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:12px;line-height:1.45}.sheet label.chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--acc)}
+.aitest{font-size:13.5px;margin:8px 0 0;min-height:1.2em}.aitest.ok{color:#12a37f}.aitest.bad{color:#d6303a}
 .aistat{font-size:13px;color:var(--mut);margin:10px 0 0;min-height:1.2em}
 .chk input{width:20px;height:20px;accent-color:var(--acc)}
 #toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bar);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:40;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
@@ -826,7 +860,7 @@ function clearSel(){sel=null;$('#selbar').hidden=true;drawLive()}
 const selColors=()=>[...new Set([...cfg.pen.cs,'#1b1d22','#2f6bff','#e5383b','#12a37f','#f2a900','#ffffff'])].slice(0,7);
 function placeSelBar(){
  const bar=$('#selbar');if(!sel){bar.hidden=true;return}
- if(bar.hidden){bar.innerHTML=`<button data-s="del">Hapus</button><button data-s="cut">Potong</button><button data-s="copy">Salin</button><button data-s="dup">Duplikat</button>${selColors().map(c=>`<button class="dot" data-c="${c}" style="--c:${c}" aria-label="Warna ${c}"><i></i></button>`).join('')}`;bar.hidden=false}
+ if(bar.hidden){bar.innerHTML=`<button class="aib" data-s="ai">✦ Tanya AI</button><button data-s="del">Hapus</button><button data-s="cut">Potong</button><button data-s="copy">Salin</button><button data-s="dup">Duplikat</button>${selColors().map(c=>`<button class="dot" data-c="${c}" style="--c:${c}" aria-label="Warna ${c}"><i></i></button>`).join('')}`;bar.hidden=false}
  const b=selBox(),sx=b[0]*V.s+V.x,sy=b[1]*V.s+V.y,ey=b[3]*V.s+V.y,bw=bar.offsetWidth,bh=bar.offsetHeight;
  let top=sy-bh-10;if(top<6)top=Math.min(H-bh-6,ey+14);
  bar.style.left=clamp(sx,8,Math.max(8,W-bw-8))+'px';bar.style.top=clamp(top,6,Math.max(6,H-bh-6))+'px';
@@ -836,6 +870,7 @@ $('#selbar').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||!sel)return;const pg=PG();
  if(b.dataset.c){pushHist();for(const it of sel.items){if(it.t==='s'&&it.k==='hl')continue;if(it.t!=='i')it.c=b.dataset.c;if(it.fc)it.fc=b.dataset.c}touchPg(pg);redraw();return}
  const a=b.dataset.s;
+ if(a==='ai'){aipOpen('sel');return}
  if(a==='copy'||a==='cut'){clip=structuredClone(sel.items);toast(a==='cut'?'Dipotong':'Disalin — tempel dari menu ⋯')}
  if(a==='del'||a==='cut'){pushHist();const s=new Set(sel.items);pg.items=pg.items.filter(i=>!s.has(i));clearSel();touchPg(pg);redraw()}
  if(a==='dup'){pushHist();const cp=structuredClone(sel.items);cp.forEach(it=>moveItem(it,24,24));pg.items.push(...cp);sel={items:cp};$('#selbar').hidden=true;touchPg(pg);redraw()}
@@ -1082,6 +1117,8 @@ function moreMenu(){
  openSheet(`<h3>Halaman ${cur.pi+1}</h3>
  <button class="mi" data-a="addp">${ico('plus')}Tambah halaman baru</button>
  <button class="mi" data-a="aipaste"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Tempel jawaban AI</button>
+ <button class="mi" data-a="aiset"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/></svg>Pengaturan AI${aiOn()?'':' <small style="color:var(--mut);margin-left:auto">belum tersambung</small>'}</button>
+ <button class="mi" data-a="aishare"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Kirim halaman ke aplikasi Claude</button>
  <button class="mi" data-a="tpl">${ico('page')}Template & warna kertas</button>
  <button class="mi" data-a="dupp">${ico('copy')}Duplikat halaman</button>
  ${clip?`<button class="mi" data-a="paste">${ico('paste')}Tempel (${clip.length} objek)</button>`:''}
@@ -1106,6 +1143,8 @@ function moreMenu(){
    if(a==='dupp'){const pg=PG(),q={...structuredClone(pg),id:uid(),u:now()};S.pages[q.id]=q;nb.pages.splice(cur.pi+1,0,q.id);touchPg(q);goPage(cur.pi+1);toast('Halaman diduplikat')}
    if(a==='addp')addPage(cur.pi);
    if(a==='aipaste')aiPasteSheet();
+   if(a==='aiset')aiSetup();
+   if(a==='aishare')aiSheet();
    if(a==='paste')paste();
    if(a==='clr')clearPage();
    if(a==='delp'){if(nb.pages.length<2){toast('Buku minimal punya 1 halaman');return}confirmBox('Hapus halaman ini?','Halaman '+(cur.pi+1)+' akan dihapus permanen.','Hapus',()=>{const id=nb.pages.splice(cur.pi,1)[0];delete S.pages[id];S.tomb.push('pg:'+id);push('pg',id);touchNb(nb);cur.pi=Math.min(cur.pi,nb.pages.length-1);clearSel();updPg();fit();toast('Halaman dihapus')})}
@@ -1191,11 +1230,11 @@ async function aiShare(){
  for(const [i,b] of st.blobs.entries())saveFile(`noteflow-${i+1}.png`,b);
  openSheet(`<h3>Gambar sudah diunduh</h3><p class="mutp">Perangkat ini tidak mendukung berbagi langsung. Caranya:</p><ol style="margin:0 0 8px 20px;padding:0;line-height:1.7"><li>Buka aplikasi Claude (atau claude.ai).</li><li>Lampirkan gambar <b>noteflow-….png</b> dari folder Download.</li><li>${copied?'Tempel instruksi yang sudah disalin.':'Salin instruksi di bawah, lalu tempel.'}</li></ol><textarea readonly>${esc(text)}</textarea><div class="acts"><a class="sec" href="https://claude.ai/new" target="_blank" rel="noopener">Buka Claude</a><button class="pri" data-x>Selesai</button></div>`,s=>s.querySelector('[data-x]').onclick=closeSheet);
 }
-function mdClean(t){return t.replace(/\r/g,'').split('\n').map(l=>l.replace(/^\s{0,3}#{1,6}\s+/,'').replace(/^\s*[-*]\s+/,'• ').replace(/\*\*(.+?)\*\*/g,'$1').replace(/__(.+?)__/g,'$1').replace(/`([^`]+)`/g,'$1')).join('\n').replace(/\n{3,}/g,'\n\n').trim()}
-function aiInsert(text,newPage){
- const v=mdClean(text);if(!v){toast('Belum ada teks yang ditempel');return}
+function mdClean(t){return t.replace(/\r/g,'').split('\n').map(l=>l.replace(/^\s{0,3}#{1,6}\s+/,'').replace(/^\s*[-*]\s+/,'• ').replace(/\*\*(.+?)\*\*/g,'$1').replace(/__(.+?)__/g,'$1').replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\*)/g,'$1$2').replace(/`([^`]+)`/g,'$1')).join('\n').replace(/\n{3,}/g,'\n\n').trim()}
+function aiInsert(text,newPage,label){
+ const v=mdClean(texPlain(text));if(!v){toast('Belum ada teks yang ditempel');return}
  if(newPage)addPage(cur.pi);
- const pg=PG(),inf=INF(pg),[pw,ph]=dims(pg),w=inf?520:Math.min(pw-80,560),it={t:'n',x:0,y:0,w,h:100,bg:'#F3EFFD',c:'#171923',s:18,f:'sans',v,ai:1,aik:AIS?AI_ACTS.find(a=>a[0]===AIS.act)?.[1]:''};
+ const pg=PG(),inf=INF(pg),[pw,ph]=dims(pg),w=inf?520:Math.min(pw-80,560),it={t:'n',x:0,y:0,w,h:100,bg:'#F3EFFD',c:'#171923',s:18,f:'sans',v,ai:1,aik:label??(AIS?AI_ACTS.find(a=>a[0]===AIS.act)?.[1]:'')};
  it.h=wrapLines(it).length*it.s*1.3+40+18;
  let tgt=pg,moved=false;
  if(newPage){it.x=40;it.y=40}
@@ -1215,11 +1254,171 @@ function aiPasteSheet(){
   s.querySelector('[data-newpg]').onclick=()=>{const v=ta2.value;if(!v.trim()){toast('Belum ada teks yang ditempel');return}closeSheet();aiInsert(v,true)};
  });
 }
-$('#aiBtn').onclick=aiSheet;
+$('#aiBtn').onclick=()=>{if(AIP&&!AIP.el.hidden&&!sel){aipClose();return}aipOpen(sel?'sel':'page')};
+$('#aiBtn').setAttribute('aria-label','Tanya AI');$('#aiBtn').title='Tanya AI';
+
+/* ---------- ✦ Tanya AI langsung di aplikasi (Jalan B: lewat server AI milik sendiri) ---------- */
+const AIK='nf-ai',AI_MODELS=[['claude-haiku-5-5','Hemat','Claude Haiku 5.5 · cepat & murah'],['claude-sonnet-5-5','Teliti','Claude Sonnet 5.5 · lebih tajam, lebih mahal']];
+const aiCfg=()=>Object.assign({url:'',code:'',model:'claude-haiku-5-5',ok:false},lsGet(AIK)||{});
+const aiOn=()=>{const c=aiCfg();return !!(c.ok&&c.url&&c.code)};
+const AIQ=[
+ ['jelaskan','Jelaskan','Jelaskan isi catatan/soal di gambar ini: konsep apa yang dipakai, lalu uraikan langkah demi langkah. Kalau ada yang keliru, tunjukkan bagian yang salah dan alasannya.'],
+ ['petunjuk','Kasih petunjuk','Ini soal yang sedang kukerjakan. JANGAN beri jawaban lengkap. Sebutkan konsep yang dipakai, lalu beri SATU petunjuk kecil pertama saja, dan minta aku mencoba dulu. Kalau aku minta petunjuk lagi, beri petunjuk berikutnya.'],
+ ['periksa','Periksa langkahku','Periksa langkah pengerjaanku di gambar ini. Tunjukkan langkah mana yang salah (kalau ada) dan alasannya. Jangan langsung beri penyelesaian lengkap kecuali semua langkahku sudah benar.'],
+ ['ringkas','Ringkas','Ringkas isi catatan ini: poin utama, istilah penting beserta artinya, dan rumus penting.'],
+ ['teks','Ubah jadi teks','Salin tulisan tanganku menjadi teks rapi apa adanya tanpa mengubah isi. Tulis rumus dengan LaTeX. Tandai [?] untuk bagian yang tidak terbaca. Jangan tambahkan penjelasan.'],
+ ['kuis','Buat soal mirip','Buat 3 soal latihan yang mirip dengan isi catatan ini, dari yang mudah ke yang lebih sulit. Jangan beri jawabannya dulu.']
+];
+let AIP=null,KTX=null;
+const AISVG={x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',min:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',max:'<svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',send:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',gear:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>'};
+function loadKatex(){
+ if(window.katex)return Promise.resolve(true);
+ if(!KTX)KTX=new Promise(res=>{const base='https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/';const l=document.createElement('link');l.rel='stylesheet';l.href=base+'katex.min.css';document.head.appendChild(l);const sc=document.createElement('script');sc.src=base+'katex.min.js';sc.onload=()=>res(true);sc.onerror=()=>{KTX=null;res(false)};document.head.appendChild(sc)});
+ return Promise.race([KTX,new Promise(r=>setTimeout(()=>r(false),6000))]);
+}
+function texHtml(t,disp){if(window.katex){try{return katex.renderToString(t,{displayMode:disp,throwOnError:false,strict:'ignore',output:'html'})}catch(e){}}return `<span class="tex">${esc(disp?t:'$'+t+'$')}</span>`}
+function mdHtml(src){
+ const M=[];const put=(t,d)=>{M.push([t,d]);return `\u0001${M.length-1}\u0001`};
+ let t=String(src).replace(/\r/g,'').replace(/```[a-z]*\n?([\s\S]*?)```/g,(m,a)=>put(a,2)).replace(/\$\$([\s\S]+?)\$\$/g,(m,a)=>put(a.trim(),1)).replace(/\\\[([\s\S]+?)\\\]/g,(m,a)=>put(a.trim(),1)).replace(/\\\(([\s\S]+?)\\\)/g,(m,a)=>put(a,0)).replace(/\$([^\s$](?:[^$\n]*?[^\s$\\])?)\$/g,(m,a)=>put(a,0));
+ const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/__(.+?)__/g,'<b>$1</b>').replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\*)/g,'$1<i>$2</i>').replace(/`([^`]+)`/g,'<code>$1</code>');
+ const out=[];let list=null,para=[];
+ const flushP=()=>{if(para.length){out.push('<p>'+para.join('<br>')+'</p>');para=[]}},flushL=()=>{if(list){out.push(`<${list.t}${list.n>1?` start="${list.n}"`:''}>${list.i.map(x=>'<li>'+x+'</li>').join('')}</${list.t}>`);list=null}};
+ for(const raw of t.split('\n')){const l=raw.trimEnd();let m;
+  if(!l.trim()){flushP();flushL();continue}
+  if((m=l.match(/^\s{0,3}#{1,6}\s+(.*)$/))){flushP();flushL();out.push('<h5>'+inl(m[1])+'</h5>');continue}
+  if((m=l.match(/^\s*(?:[-*•])\s+(.*)$/))){flushP();if(!list||list.t!=='ul'){flushL();list={t:'ul',i:[]}}list.i.push(inl(m[1]));continue}
+  if((m=l.match(/^\s*(\d+)[.)]\s+(.*)$/))){flushP();if(!list||list.t!=='ol'){flushL();list={t:'ol',i:[],n:+m[1]}}list.i.push(inl(m[2]));continue}
+  if(/^\s*(?:---+|\*\*\*+)\s*$/.test(l)){flushP();flushL();continue}
+  if(/^\s*\u0001\d+\u0001\s*$/.test(l)&&M[+l.trim().slice(1,-1)]?.[1]){flushP();flushL();out.push(l.trim());continue}
+  flushL();para.push(inl(l));
+ }
+ flushP();flushL();
+ return out.join('').replace(/\u0001(\d+)\u0001/g,(m,i)=>{const [x,d]=M[+i];return d===2?`<pre style="white-space:pre-wrap;margin:0 0 8px"><code>${esc(x)}</code></pre>`:texHtml(x,d===1)});
+}
+function texPlain(t){
+ const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','=':'⁼','(':'⁽',')':'⁾',n:'ⁿ',i:'ⁱ',x:'ˣ',y:'ʸ'},SUB={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','+':'₊','-':'₋','=':'₌','(':'₍',')':'₎',n:'ₙ',i:'ᵢ',x:'ₓ'};
+ const map=(a,T,c)=>[...a].every(ch=>T[ch])?[...a].map(ch=>T[ch]).join(''):c+(a.length>1?'('+a+')':a);
+ const G={alpha:'α',beta:'β',gamma:'γ',delta:'δ',Delta:'Δ',theta:'θ',lambda:'λ',mu:'μ',pi:'π',sigma:'σ',Sigma:'Σ',phi:'φ',varphi:'φ',omega:'ω',Omega:'Ω',epsilon:'ε',varepsilon:'ε',rho:'ρ',tau:'τ',infty:'∞',cdot:'·',times:'×',div:'÷',pm:'±',mp:'∓',le:'≤',leq:'≤',ge:'≥',geq:'≥',neq:'≠',ne:'≠',approx:'≈',equiv:'≡',to:'→',rightarrow:'→',Rightarrow:'⇒',implies:'⇒',iff:'⇔',leftrightarrow:'↔',int:'∫',iint:'∬',sum:'Σ',prod:'Π',partial:'∂',nabla:'∇',in:'∈',notin:'∉',subset:'⊂',cup:'∪',cap:'∩',emptyset:'∅',forall:'∀',exists:'∃',quad:'  ',qquad:'    ',ldots:'…',cdots:'⋯',dots:'…',circ:'°',degree:'°',angle:'∠',perp:'⊥',parallel:'∥',therefore:'∴',neg:'¬',land:'∧',lor:'∨',vee:'∨',wedge:'∧',prime:'′'};
+ const one=x=>/^[\w.]+$/.test(x)?x:'('+x+')';
+ const conv=s=>{let x=s;
+  for(let k=0;k<6;k++)x=x.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g,(m,a,b)=>one(a)+'/'+one(b)).replace(/\\sqrt\[([^\]]*)\]\{([^{}]*)\}/g,(m,n,a)=>map(n,SUP,'^')+'√'+one(a)).replace(/\\sqrt\{([^{}]*)\}/g,(m,a)=>'√'+one(a)).replace(/\\(?:text|mathrm|mathbf|operatorname|mathit|mathsf|textbf|boxed|overline|vec|hat|bar)\{([^{}]*)\}/g,'$1');
+  x=x.replace(/\\lim_\{([^{}]*)\}/g,'lim($1) ').replace(/\\(?:left|right|big|Big|bigg|Bigg)\s*([()[\]|.]|\\[{}])?/g,(m,a)=>a&&a!=='.'?a.replace('\\',''):'').replace(/\\[,;:! ]/g,' ').replace(/\\displaystyle/g,'');
+  x=x.replace(/\\([a-zA-Z]+)/g,(m,k)=>G[k]??(/^(sin|cos|tan|sec|csc|cot|ln|log|lim|max|min|exp|det|arcsin|arccos|arctan|sinh|cosh|tanh)$/.test(k)?k+' ':m));
+  x=x.replace(/\^\{([^{}]*)\}/g,(m,a)=>map(a,SUP,'^')).replace(/\^([\w+-])/g,(m,a)=>map(a,SUP,'^')).replace(/_\{([^{}]*)\}/g,(m,a)=>map(a,SUB,'_')).replace(/_([\w])/g,(m,a)=>map(a,SUB,'_'));
+  return x.replace(/\\\\/g,'\n').replace(/[{}]/g,'').replace(/&/g,'').replace(/ {2,}/g,' ').trim()};
+ return String(t).replace(/\$\$([\s\S]+?)\$\$/g,(m,a)=>'\n'+conv(a)+'\n').replace(/\\\[([\s\S]+?)\\\]/g,(m,a)=>'\n'+conv(a)+'\n').replace(/\\\(([\s\S]+?)\\\)/g,(m,a)=>conv(a)).replace(/\$([^\s$](?:[^$\n]*?[^\s$\\])?)\$/g,(m,a)=>conv(a));
+}
+function aiShrink(cv,max){const k=Math.min(1,max/Math.max(cv.width,cv.height));if(k>=1)return cv;const o=document.createElement('canvas');o.width=Math.max(1,Math.round(cv.width*k));o.height=Math.max(1,Math.round(cv.height*k));const c=o.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(cv,0,0,o.width,o.height);return o}
+async function aiCrop(src){
+ const pg=PG();let cv;
+ if(src==='sel'&&sel){const b=selBox(),m=16,x0=b[0]-m,y0=b[1]-m,w=b[2]-b[0]+2*m,h=b[3]-b[1]+2*m,sc=Math.min(3,1568/Math.max(w,h));await renderPage(pg,.02);cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(w*sc));cv.height=Math.max(1,Math.round(h*sc));const c=cv.getContext('2d');c.scale(sc,sc);c.translate(-x0,-y0);c.fillStyle='#fff';c.fillRect(x0,y0,w,h);drawPaper(c,pg,[x0,y0,x0+w,y0+h,sc]);drawItems(c,pg.items,null,pg)}
+ else{const [pw,ph]=dims(pg);cv=await renderPage(pg,INF(pg)?1:Math.min(2,1568/Math.max(pw,ph)))}
+ cv=aiShrink(cv,1568);
+ const url=cv.toDataURL('image/jpeg',.86);return{url,b64:url.slice(url.indexOf(',')+1)};
+}
+function aipEl(){
+ let el=document.getElementById('aiP');if(el)return el;
+ el=document.createElement('section');el.id='aiP';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-label','Tanya AI');
+ el.innerHTML=`<header class="aiph"><b><i>✦</i> Tanya AI</b><button data-p="set" aria-label="Pengaturan AI" title="Pengaturan AI">${AISVG.gear}</button><button data-p="min" aria-label="Kecilkan" title="Kecilkan">${AISVG.min}</button><button data-p="x" aria-label="Tutup" title="Tutup">${AISVG.x}</button></header><div class="aipb"></div><form class="aipf" autocomplete="off"><input type="text" enterkeyhint="send" placeholder="Tanya sesuatu tentang bagian ini…" maxlength="1500"><button type="submit" aria-label="Kirim">${AISVG.send}</button></form>`;
+ for(const ev of ['pointerdown','wheel','touchstart','dblclick'])el.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
+ el.querySelector('[data-p=x]').onclick=aipClose;
+ el.querySelector('[data-p=set]').onclick=()=>aiSetup();
+ el.querySelector('[data-p=min]').onclick=()=>{const m=el.classList.toggle('mini');el.querySelector('[data-p=min]').innerHTML=m?AISVG.max:AISVG.min;el.querySelector('[data-p=min]').setAttribute('aria-label',m?'Besarkan':'Kecilkan')};
+ el.querySelector('form').onsubmit=e=>{e.preventDefault();const i=el.querySelector('.aipf input'),v=i.value.trim();if(!v||!AIP||AIP.busy)return;if(!aiOn()){aiSetup();return}i.value='';aipSend(v,v)};
+ const hd=el.querySelector('.aiph');let dr=null;
+ hd.addEventListener('pointerdown',e=>{if(e.target.closest('button')||el.classList.contains('dock'))return;const r=el.getBoundingClientRect(),sr=stage.getBoundingClientRect();dr={id:e.pointerId,dx:e.clientX-r.left,dy:e.clientY-r.top,sr};hd.setPointerCapture(e.pointerId)});
+ hd.addEventListener('pointermove',e=>{if(!dr||e.pointerId!==dr.id)return;el.style.left=clamp(e.clientX-dr.sr.left-dr.dx,4,Math.max(4,dr.sr.width-el.offsetWidth-4))+'px';el.style.top=clamp(e.clientY-dr.sr.top-dr.dy,4,Math.max(4,dr.sr.height-60))+'px'});
+ hd.addEventListener('pointerup',()=>dr=null);hd.addEventListener('pointercancel',()=>dr=null);
+ stage.appendChild(el);return el;
+}
+function aipPlace(){
+ const el=AIP.el;el.classList.toggle('dock',W<720);if(W<720){el.style.left='';el.style.top='';return}
+ const pw=el.offsetWidth||390,ph=Math.min(el.offsetHeight||420,H-16);let x,y;
+ if(AIP.box){const [a,b,c,d]=AIP.box,sx=a*V.s+V.x,ex=c*V.s+V.x,sy=b*V.s+V.y;
+  if(ex+16+pw<=W-8)x=ex+16;else if(sx-16-pw>=8)x=sx-16-pw;else x=W-pw-12;y=clamp(sy,64,Math.max(64,H-ph-12))}
+ else{x=W-pw-14;y=64}
+ el.style.left=clamp(x,8,Math.max(8,W-pw-8))+'px';el.style.top=clamp(y,8,Math.max(8,H-ph-8))+'px';
+}
+async function aipOpen(src){
+ commitText();if(!NB())return;
+ const el=aipEl(),box=src==='sel'&&sel?selBox():null;
+ AIP={el,src,box,img:null,msgs:[],busy:false,gen:(AIP?.gen||0)+1};
+ el.classList.remove('mini');el.querySelector('[data-p=min]').innerHTML=AISVG.min;
+ el.querySelector('.aiph b').innerHTML=`<i>✦</i> Tanya AI · ${src==='sel'?'bagian dipilih':'halaman '+(cur.pi+1)}`;
+ el.hidden=false;aipRender();aipPlace();loadKatex();
+ try{const im=await aiCrop(src);if(AIP&&AIP.el===el){AIP.img=im;aipRender()}}catch(e){console.warn(e);toast('Gagal menyiapkan gambar catatan')}
+}
+function aipClose(){if(AIP){AIP.gen++;AIP.el.hidden=true;AIP=null}}
+function aipRender(){
+ const st=AIP;if(!st)return;const b=st.el.querySelector('.aipb'),on=aiOn(),f=st.el.querySelector('.aipf');
+ f.querySelector('input').disabled=!on||st.busy;f.querySelector('button').disabled=!on||st.busy;
+ let h=st.img?`<img class="aipcrop" src="${st.img.url}" alt="Bagian catatan yang akan dikirim">`:`<div class="aiload"><i></i><i></i><i></i>Menyiapkan gambar…</div>`;
+ if(!on){
+  h+=`<div class="aipset"><p><b>AI belum tersambung.</b> Supaya Claude bisa menjawab langsung di sini, NoteFlow butuh server AI milikmu sendiri (Cloudflare Worker gratis + kunci API Anthropic). Panduannya ada di README repo NoteFlow.</p><button class="pri" data-p="setup">Sambungkan AI</button><button class="sec" data-p="share">Atau kirim ke aplikasi Claude</button></div>`;
+ }else{
+  if(!st.msgs.length)h+=`<div class="aipchips">${AIQ.map(([k,n])=>`<button data-q="${k}" ${st.img?'':'disabled'}>${n}</button>`).join('')}</div><p class="aipnote">Gambar di atas baru dikirim ke Claude (Anthropic) lewat server AI-mu saat kamu menekan tombol atau mengirim pertanyaan.</p>`;
+  st.msgs.forEach((m,i)=>{
+   if(m.role==='user')h+=`<div class="aimsg u">${esc(m.show)}</div>`;
+   else h+=`<div class="aimsg a">${mdHtml(m.text)}${m.cut?'<p class="aipnote">Jawaban terpotong karena terlalu panjang. Minta “lanjutkan” kalau perlu.</p>':''}<div class="aact"><button data-ins="${i}">Sisipkan ke catatan</button><button data-cp="${i}">Salin</button></div></div>`;
+  });
+  if(st.busy)h+=`<div class="aiload"><i></i><i></i><i></i>Claude sedang membaca catatanmu…</div>`;
+  if(st.err)h+=`<div class="aimsg err">${esc(st.err)} <div class="aact"><button data-p="retry">Coba lagi</button></div></div>`;
+  if(st.msgs.length&&!st.busy)h+=`<div class="aipchips" style="margin-top:4px">${[['lagi','Petunjuk berikutnya'],['sederhana','Lebih sederhana'],['contoh','Contoh lain']].map(([k,n])=>`<button data-f="${k}">${n}</button>`).join('')}</div>`;
+ }
+ b.innerHTML=h;
+ b.querySelector('[data-p=setup]')?.addEventListener('click',()=>aiSetup());
+ b.querySelector('[data-p=share]')?.addEventListener('click',()=>{const s=st.src==='sel'&&sel;aipClose();aiSheet();if(!s&&AIS)AIS.src='pages'});
+ b.querySelector('[data-p=retry]')?.addEventListener('click',()=>{st.err='';const last=st.msgs[st.msgs.length-1];if(last&&last.role==='user'){st.msgs.pop();aipSend(last.show,last.q)}else aipRender()});
+ b.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{const q=AIQ.find(a=>a[0]===x.dataset.q);aipSend(q[1],q[2])});
+ b.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>{const k=x.dataset.f;aipSend(x.textContent,k==='lagi'?'Beri petunjuk berikutnya saja, masih jangan beri jawaban lengkap.':k==='sederhana'?'Jelaskan ulang dengan lebih sederhana, pakai analogi sehari-hari.':'Beri satu contoh lain yang mirip, dengan penyelesaian langkah demi langkah.')});
+ b.querySelectorAll('[data-ins]').forEach(x=>x.onclick=()=>{const m=st.msgs[+x.dataset.ins],u=st.msgs[+x.dataset.ins-1];aiInsert(m.text,false,u?u.show.slice(0,40):'Tanya AI')});
+ b.querySelectorAll('[data-cp]').forEach(x=>x.onclick=async()=>{try{await navigator.clipboard.writeText(st.msgs[+x.dataset.cp].text);toast('Jawaban disalin')}catch(e){toast('Tidak bisa menyalin')}});
+ if(st.msgs.length||st.busy)b.scrollTop=b.scrollHeight;
+}
+async function aipSend(show,q){
+ const st=AIP;if(!st||st.busy)return;if(!st.img){toast('Gambar catatan belum siap');return}
+ const c=aiCfg(),first=!st.msgs.some(m=>m.role==='user');
+ st.msgs.push({role:'user',show,q});st.busy=true;st.err='';aipRender();
+ const msgs=st.msgs.map((m,i)=>m.role==='user'?{role:'user',content:i===0?[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:st.img.b64}},{type:'text',text:m.q}]:m.q}:{role:'assistant',content:m.text});
+ const my=st.gen,ac=new AbortController(),to=setTimeout(()=>ac.abort(),150000);
+ let err='';
+ try{
+  const r=await fetch(c.url,{method:'POST',headers:{'Content-Type':'application/json','X-NoteFlow-Code':c.code},body:JSON.stringify({model:c.model,messages:msgs}),signal:ac.signal});
+  const d=await r.json().catch(()=>({}));
+  if(!AIP||AIP.gen!==my)return;
+  if(!r.ok)err=r.status===401?'Kode akses ditolak server. Cek Pengaturan AI.':r.status===403?'Server menolak alamat aplikasi ini (cek ALLOWED_ORIGIN di Cloudflare).':(d.error||('Server AI error '+r.status));
+  else if(!d.text)err='Claude tidak mengirim jawaban. Coba lagi.';
+  else{await loadKatex();if(!AIP||AIP.gen!==my)return;st.msgs.push({role:'assistant',text:d.text,cut:d.stop==='max_tokens'})}
+ }catch(e){if(!AIP||AIP.gen!==my)return;err=e.name==='AbortError'?'Terlalu lama menunggu jawaban. Coba lagi.':(navigator.onLine===false?'Kamu sedang offline. Tanya AI butuh internet.':'Tidak bisa menghubungi server AI. Cek internet atau alamat server di Pengaturan AI.')}
+ finally{clearTimeout(to)}
+ if(!AIP||AIP.gen!==my)return;
+ st.busy=false;st.err=err;aipRender();
+}
+function aiSetup(){
+ const c=aiCfg();
+ openSheet(`<h3>✦ Pengaturan AI</h3><p class="mutp">Tanya AI memakai server kecil milikmu sendiri (Cloudflare Worker) yang menyimpan kunci API Anthropic dengan aman. Kunci API <b>tidak</b> pernah dimasukkan ke aplikasi ini.</p>
+ <h4>Alamat server AI</h4><input type="text" id="aiU" inputmode="url" placeholder="https://noteflow-ai.namamu.workers.dev" value="${esc(c.url)}" autocapitalize="off" spellcheck="false">
+ <h4>Kode akses</h4><input type="password" autocomplete="off" id="aiC" placeholder="kode yang kamu isi di ACCESS_CODE" value="${esc(c.code)}" autocapitalize="off" spellcheck="false">
+ <h4>Model</h4><div class="seg">${AI_MODELS.map(([k,n])=>`<button data-m="${k}" aria-pressed="${c.model===k}">${n}</button>`).join('')}</div><p class="mutp" id="aiMd" style="font-size:12.5px;margin-top:6px">${AI_MODELS.find(m=>m[0]===c.model)?.[2]||''}</p>
+ <label class="chk"><input type="checkbox" id="aiOk" ${c.ok?'checked':''}><span>Aku paham: bagian catatan yang kupilih dikirim ke Claude (Anthropic) lewat server AI-ku setiap kali aku menekan tombol Tanya AI, dan biayanya ditagih ke akun API-ku.</span></label>
+ <p class="aitest" id="aiT"></p>
+ <div class="acts" style="flex-wrap:wrap"><button class="sec" data-off ${c.url?'':'hidden'}>Putuskan</button><button class="sec" data-test>Tes koneksi</button><button class="pri" data-save>Simpan</button></div>`,s=>{
+  let model=c.model;
+  s.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{model=b.dataset.m;s.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));s.querySelector('#aiMd').textContent=AI_MODELS.find(m=>m[0]===model)[2]});
+  const T=s.querySelector('#aiT'),val=()=>{const url=s.querySelector('#aiU').value.trim().replace(/\/+$/,''),code=s.querySelector('#aiC').value.trim();if(!/^https:\/\/[^\s/]+\.[^\s]+$/.test(url)){T.className='aitest bad';T.textContent='Alamat server harus diawali https:// (contoh: https://noteflow-ai.namamu.workers.dev)';return null}if(code.length<6){T.className='aitest bad';T.textContent='Kode akses minimal 6 karakter.';return null}return{url,code}};
+  s.querySelector('[data-test]').onclick=async()=>{const v=val();if(!v)return;T.className='aitest';T.textContent='Menghubungi server…';
+   try{const r=await fetch(v.url,{method:'POST',headers:{'Content-Type':'application/json','X-NoteFlow-Code':v.code},body:JSON.stringify({ping:1,model})});const d=await r.json().catch(()=>({}));
+    if(r.ok&&d.ok){T.className='aitest ok';T.textContent='Tersambung ✓ · model '+d.model}else{T.className='aitest bad';T.textContent=r.status===401?'Kode akses salah.':(d.error||'Server menjawab error '+r.status)}}
+   catch(e){T.className='aitest bad';T.textContent='Tidak bisa menghubungi server. Cek alamatnya, internet, dan ALLOWED_ORIGIN.'}};
+  s.querySelector('[data-save]').onclick=()=>{const v=val();if(!v)return;const ok=s.querySelector('#aiOk').checked;if(!ok){T.className='aitest bad';T.textContent='Centang persetujuan dulu supaya NoteFlow boleh mengirim catatan ke Claude.';return}lsSet(AIK,{...v,model,ok:true});closeSheet();toast('Pengaturan AI disimpan');if(AIP)aipRender()};
+  s.querySelector('[data-off]').onclick=()=>{lsSet(AIK,{url:'',code:'',model,ok:false});closeSheet();toast('AI diputuskan');if(AIP)aipRender()};
+ });
+}
+
 
 /* ---------- buka/tutup buku ---------- */
 function openNb(id){const nb=S.nbs[id];if(!nb)return;if(!nb.pages.length){const pg=newPage(nb);nb.pages.push(pg.id);touchPg(pg)}cur={nb:id,pi:0};nb.ro=now();push('nb',nb.id);sideSet(!!cfg.side&&innerWidth>560);$('#lib').hidden=true;$('#ed').hidden=false;$('#ttl').textContent=nb.t;sel=null;$('#selbar').hidden=true;setTool(cfg.tool==='img'?'pen':cfg.tool);updPg();W=0;requestAnimationFrame(()=>{resize();fit()})}
-function closeNb(){commitText();closePop();clearSel();cur={nb:null,pi:0};$('#ed').hidden=true;$('#lib').hidden=false;renderLib()}
+function closeNb(){aipClose();commitText();closePop();clearSel();cur={nb:null,pi:0};$('#ed').hidden=true;$('#lib').hidden=false;renderLib()}
 $('#back').onclick=closeNb;
 window.addEventListener('resize',()=>{if(!$('#ed').hidden)R=stage.getBoundingClientRect()});
 document.fonts?.ready.then(()=>{bmGen++;redraw()});

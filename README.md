@@ -53,9 +53,54 @@ Paling gampang pakai laptop atau PC, tapi bisa juga dari tablet (buka github.com
 
 ---
 
-## Baru di v7: ✦ AI Study
+## Baru di v8: ✦ Tanya AI langsung di NoteFlow
 
-Tombol **✦** di bilah atas editor (sebelah titik hijau).
+Lingkari tulisan dengan **laso** → ketuk **✦ Tanya AI** → jendela kecil muncul di samping (di HP: di bawah) dan Claude menjelaskan bagian itu. Tidak perlu pindah aplikasi.
+
+- Tombol cepat: **Jelaskan**, **Kasih petunjuk** (tanpa langsung kasih jawaban), **Periksa langkahku**, **Ringkas**, **Ubah jadi teks**, **Buat soal mirip**.
+- Bisa tanya lanjutan di kolom bawah, atau ketuk **Petunjuk berikutnya / Lebih sederhana / Contoh lain**.
+- Rumus tampil rapi (LaTeX). **Sisipkan ke catatan** menaruh jawabannya sebagai kotak ungu **✦ Jawaban AI**.
+- Tombol **✦** di bilah atas: bertanya tentang seluruh halaman yang sedang dibuka.
+- Jendelanya bisa digeser (tarik judulnya), dikecilkan (–), atau ditutup (×).
+
+### Sekali saja: sambungkan AI (± 15 menit)
+
+Kenapa perlu server sendiri? Kunci API Anthropic itu seperti kartu ATM: kalau ditaruh di dalam aplikasi web, siapa pun bisa mengambilnya dan memakai kreditmu. Jadi kuncinya disimpan di **Cloudflare Worker** (server kecil gratis) milikmu, dan NoteFlow hanya bicara ke server itu.
+
+**A. Kunci API Anthropic (berbayar sesuai pemakaian)**
+1. Buka **platform.claude.com** dan daftar/masuk.
+2. Menu **Billing** → beli kredit (minimal **$5**; tidak ada versi gratis).
+3. Menu **API Keys** → **Create Key** → salin kuncinya (diawali `sk-ant-`). **Jangan kirim kunci ini ke siapa pun, termasuk ke chat.**
+
+**B. Server AI di Cloudflare (gratis)**
+1. Buka **dash.cloudflare.com** → daftar gratis.
+2. **Workers & Pages** → **Create** → **Create Worker** → beri nama `noteflow-ai` → **Deploy**.
+3. **Edit code** → hapus semua isinya → tempel isi file [`worker/noteflow-ai.js`](worker/noteflow-ai.js) → **Deploy**.
+4. Kembali ke halaman worker → **Settings** → **Variables and Secrets** → **Add**:
+   - `ANTHROPIC_API_KEY` — tipe **Secret** — kunci dari langkah A.
+   - `ACCESS_CODE` — tipe **Secret** — kata sandi buatanmu sendiri (minimal 6 karakter, misal `ben-belajar-2026`).
+   - `ALLOWED_ORIGIN` — tipe **Text** — `https://ruben1608.github.io`
+   - (opsional) `MODEL` — `claude-haiku-5-5` atau `claude-sonnet-5-5`
+   Lalu **Deploy**.
+5. Salin alamat worker-mu, bentuknya `https://noteflow-ai.<namamu>.workers.dev`.
+
+**C. Di NoteFlow**
+1. Buka buku → menu **⋯** → **Pengaturan AI** (atau ikon ⚙ di jendela Tanya AI).
+2. Isi **Alamat server AI** dan **Kode akses** → **Tes koneksi** sampai muncul *Tersambung ✓*.
+3. Pilih model, centang persetujuan, → **Simpan**.
+
+**Model & perkiraan biaya** (harga resmi per 1 juta token: Haiku 5.5 $0,10 masuk / $0,50 keluar; Sonnet 5.5 $2 / $10)
+- **Hemat — Claude Haiku 5.5**: kira-kira $0,002 per pertanyaan, jadi $5 cukup untuk ± 2.000+ pertanyaan.
+- **Teliti — Claude Sonnet 5.5**: kira-kira $0,03–0,04 per pertanyaan, jadi $5 cukup untuk ± 130–170 pertanyaan.
+Angka ini perkiraan (tergantung besar gambar dan panjang jawaban). Pantau pemakaian di platform.claude.com bagian **Usage**.
+
+Privasi: gambar bagian catatan hanya dikirim saat kamu menekan tombol atau mengirim pertanyaan, langsung ke Claude (Anthropic) lewat worker-mu. Kunci API tidak pernah ada di HP/tablet. Kalau HP hilang atau kode bocor, ganti `ACCESS_CODE` di Cloudflare.
+
+Tidak mau pakai server? **⋯ → Kirim halaman ke aplikasi Claude** tetap ada (cara v7, gratis lewat aplikasi Claude-mu).
+
+## v7: ✦ AI Study (kirim ke aplikasi Claude)
+
+Sekarang ada di menu **⋯ → Kirim halaman ke aplikasi Claude**.
 
 1. Pilih **halaman** (maks. 6), atau lingkari dulu bagian catatan dengan **laso** lalu pilih *Bagian yang dipilih laso*.
 2. Pilih aksi: **Ringkas**, **Jelaskan konsep**, **Buat kuis**, **Buat flashcard**, **Ubah jadi teks**, atau **Periksa jawabanku**. Boleh tambah arahan sendiri.
