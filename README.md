@@ -53,7 +53,20 @@ Paling gampang pakai laptop atau PC, tapi bisa juga dari tablet (buka github.com
 
 ---
 
-## Baru di v9: ✦ AI Math langsung tersambung
+## Baru di v10: ✦ AI Math gratis pakai Gemini
+
+AI Math sekarang bisa langsung jalan di NoteFlow yang terpasang di tablet, **gratis**, pakai Google Gemini:
+
+1. Buka **aistudio.google.com** (masuk pakai akun Google) → **Get API key** → **Create API key** → salin kuncinya.
+2. Di NoteFlow: lingkari tulisan dengan laso → **✦ AI Math** → **Sambungkan Gemini (gratis)** (atau menu **⋯ → Pengaturan AI**).
+3. Tempel kunci → **Tes kunci** sampai muncul *Kunci berfungsi ✓* → centang persetujuan → **Simpan**.
+
+- Model: **3.8 Flash** (bawaan, paling pintar di versi gratis) atau **3.5 Flash-Lite** (lebih ringan).
+- Versi gratis punya batas pemakaian. Kalau muncul "kuota habis", tunggu sebentar atau besok.
+- Di versi gratis, Google boleh memakai data yang dikirim untuk meningkatkan produknya. Jangan lingkari catatan pribadi.
+- Kunci hanya tersimpan di perangkat ini. Kalau bocor, hapus kuncinya di AI Studio lalu buat yang baru.
+
+## v9: ✦ AI Math langsung tersambung
 
 - Tombol laso sekarang bernama **✦ AI Math** (tetap bisa untuk pelajaran lain juga).
 - **Paling gampang: buka NoteFlow lewat aplikasi Claude** (link artifact NoteFlow di akun Claude-mu). Di sana AI Math **langsung jalan pakai akun Claude-mu**: tanpa server, tanpa kunci API, tanpa bayar terpisah. Pemakaiannya ikut batas paket Claude-mu. Saat pertama dipakai, Claude akan minta izin sekali.
