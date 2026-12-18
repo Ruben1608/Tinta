@@ -53,7 +53,15 @@ Paling gampang pakai laptop atau PC, tapi bisa juga dari tablet (buka github.com
 
 ---
 
-## Baru di v8: ✦ Tanya AI langsung di NoteFlow
+## Baru di v9: ✦ AI Math langsung tersambung
+
+- Tombol laso sekarang bernama **✦ AI Math** (tetap bisa untuk pelajaran lain juga).
+- **Paling gampang: buka NoteFlow lewat aplikasi Claude** (link artifact NoteFlow di akun Claude-mu). Di sana AI Math **langsung jalan pakai akun Claude-mu**: tanpa server, tanpa kunci API, tanpa bayar terpisah. Pemakaiannya ikut batas paket Claude-mu. Saat pertama dipakai, Claude akan minta izin sekali.
+- Jawaban muncul sambil diketik (streaming). Pengaturan AI Math: mode **Cepat** atau **Teliti**.
+- Catatan di versi Claude dan versi yang dipasang dari GitHub disimpan terpisah. Pindahkan dengan **Cadangkan** di satu versi lalu **Pulihkan** di versi lainnya.
+- Di versi GitHub (yang dipasang di layar utama), AI Math tetap butuh server sendiri (lihat v8 di bawah), atau ketuk **Buka NoteFlow di Claude**.
+
+## v8: ✦ Tanya AI langsung di NoteFlow
 
 Lingkari tulisan dengan **laso** → ketuk **✦ Tanya AI** → jendela kecil muncul di samping (di HP: di bawah) dan Claude menjelaskan bagian itu. Tidak perlu pindah aplikasi.
 

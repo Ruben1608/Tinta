@@ -860,7 +860,7 @@ function clearSel(){sel=null;$('#selbar').hidden=true;drawLive()}
 const selColors=()=>[...new Set([...cfg.pen.cs,'#1b1d22','#2f6bff','#e5383b','#12a37f','#f2a900','#ffffff'])].slice(0,7);
 function placeSelBar(){
  const bar=$('#selbar');if(!sel){bar.hidden=true;return}
- if(bar.hidden){bar.innerHTML=`<button class="aib" data-s="ai">✦ Tanya AI</button><button data-s="del">Hapus</button><button data-s="cut">Potong</button><button data-s="copy">Salin</button><button data-s="dup">Duplikat</button>${selColors().map(c=>`<button class="dot" data-c="${c}" style="--c:${c}" aria-label="Warna ${c}"><i></i></button>`).join('')}`;bar.hidden=false}
+ if(bar.hidden){bar.innerHTML=`<button class="aib" data-s="ai">✦ AI Math</button><button data-s="del">Hapus</button><button data-s="cut">Potong</button><button data-s="copy">Salin</button><button data-s="dup">Duplikat</button>${selColors().map(c=>`<button class="dot" data-c="${c}" style="--c:${c}" aria-label="Warna ${c}"><i></i></button>`).join('')}`;bar.hidden=false}
  const b=selBox(),sx=b[0]*V.s+V.x,sy=b[1]*V.s+V.y,ey=b[3]*V.s+V.y,bw=bar.offsetWidth,bh=bar.offsetHeight;
  let top=sy-bh-10;if(top<6)top=Math.min(H-bh-6,ey+14);
  bar.style.left=clamp(sx,8,Math.max(8,W-bw-8))+'px';bar.style.top=clamp(top,6,Math.max(6,H-bh-6))+'px';
@@ -1255,12 +1255,27 @@ function aiPasteSheet(){
  });
 }
 $('#aiBtn').onclick=()=>{if(AIP&&!AIP.el.hidden&&!sel){aipClose();return}aipOpen(sel?'sel':'page')};
-$('#aiBtn').setAttribute('aria-label','Tanya AI');$('#aiBtn').title='Tanya AI';
+$('#aiBtn').setAttribute('aria-label','AI Math');$('#aiBtn').title='AI Math';
 
 /* ---------- ✦ Tanya AI langsung di aplikasi (Jalan B: lewat server AI milik sendiri) ---------- */
 const AIK='nf-ai',AI_MODELS=[['claude-haiku-5-5','Hemat','Claude Haiku 5.5 · cepat & murah'],['claude-sonnet-5-5','Teliti','Claude Sonnet 5.5 · lebih tajam, lebih mahal']];
 const aiCfg=()=>Object.assign({url:'',code:'',model:'claude-haiku-5-5',ok:false},lsGet(AIK)||{});
-const aiOn=()=>{const c=aiCfg();return !!(c.ok&&c.url&&c.code)};
+const aiWk=()=>{const c=aiCfg();return !!(c.ok&&c.url&&c.code)};
+/* Di dalam aplikasi Claude, NoteFlow langsung memakai Claude milik akunmu (tanpa server, tanpa kunci API). */
+let AIB=null;
+let AIBW=!!(window.claude&&typeof window.claude.use==='function');
+if(AIBW)window.claude.use('sample').then(async sm=>{if(!sm)return;try{const l=await sm.limits();if(l&&l.images)AIB=sm}catch(e){}}).catch(()=>{}).finally(()=>{AIBW=false;if(AIP)aipRender()});
+const aiOn=()=>!!AIB||aiWk();
+const NF_CLAUDE='https://claude.ai/artifact/KNXVaHvAPXFb7NumFA4UqF';
+const AI_SYS=`Kamu adalah AI Math, tutor matematika & sains di aplikasi catatan NoteFlow untuk seorang mahasiswa.
+Gambar yang dilampirkan adalah potongan catatan tulisan tangannya (bisa berisi rumus, grafik, dan coretan).
+Aturan:
+- Jawab dalam Bahasa Indonesia yang santai dan jelas, seperti kakak tingkat yang sabar.
+- Baca tulisan tangan dengan teliti. Kalau ada bagian yang tidak terbaca, katakan terus terang.
+- Tulis matematika dengan LaTeX: $...$ di dalam kalimat, $$...$$ untuk baris sendiri.
+- Langkah matematika ditulis ke bawah satu per satu, tanpa melompati proses aljabar.
+- Kalau ada yang keliru, tunjukkan bagian yang salah dan alasannya.
+- Pakai analogi atau contoh bila membantu. Utamakan inti, tanpa basa-basi.`;
 const AIQ=[
  ['jelaskan','Jelaskan','Jelaskan isi catatan/soal di gambar ini: konsep apa yang dipakai, lalu uraikan langkah demi langkah. Kalau ada yang keliru, tunjukkan bagian yang salah dan alasannya.'],
  ['petunjuk','Kasih petunjuk','Ini soal yang sedang kukerjakan. JANGAN beri jawaban lengkap. Sebutkan konsep yang dipakai, lalu beri SATU petunjuk kecil pertama saja, dan minta aku mencoba dulu. Kalau aku minta petunjuk lagi, beri petunjuk berikutnya.'],
@@ -1318,8 +1333,8 @@ async function aiCrop(src){
 }
 function aipEl(){
  let el=document.getElementById('aiP');if(el)return el;
- el=document.createElement('section');el.id='aiP';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-label','Tanya AI');
- el.innerHTML=`<header class="aiph"><b><i>✦</i> Tanya AI</b><button data-p="set" aria-label="Pengaturan AI" title="Pengaturan AI">${AISVG.gear}</button><button data-p="min" aria-label="Kecilkan" title="Kecilkan">${AISVG.min}</button><button data-p="x" aria-label="Tutup" title="Tutup">${AISVG.x}</button></header><div class="aipb"></div><form class="aipf" autocomplete="off"><input type="text" enterkeyhint="send" placeholder="Tanya sesuatu tentang bagian ini…" maxlength="1500"><button type="submit" aria-label="Kirim">${AISVG.send}</button></form>`;
+ el=document.createElement('section');el.id='aiP';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-label','AI Math');
+ el.innerHTML=`<header class="aiph"><b><i>✦</i> AI Math</b><button data-p="set" aria-label="Pengaturan AI" title="Pengaturan AI">${AISVG.gear}</button><button data-p="min" aria-label="Kecilkan" title="Kecilkan">${AISVG.min}</button><button data-p="x" aria-label="Tutup" title="Tutup">${AISVG.x}</button></header><div class="aipb"></div><form class="aipf" autocomplete="off"><input type="text" enterkeyhint="send" placeholder="Tanya sesuatu tentang bagian ini…" maxlength="1500"><button type="submit" aria-label="Kirim">${AISVG.send}</button></form>`;
  for(const ev of ['pointerdown','wheel','touchstart','dblclick'])el.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
  el.querySelector('[data-p=x]').onclick=aipClose;
  el.querySelector('[data-p=set]').onclick=()=>aiSetup();
@@ -1344,7 +1359,7 @@ async function aipOpen(src){
  const el=aipEl(),box=src==='sel'&&sel?selBox():null;
  AIP={el,src,box,img:null,msgs:[],busy:false,gen:(AIP?.gen||0)+1};
  el.classList.remove('mini');el.querySelector('[data-p=min]').innerHTML=AISVG.min;
- el.querySelector('.aiph b').innerHTML=`<i>✦</i> Tanya AI · ${src==='sel'?'bagian dipilih':'halaman '+(cur.pi+1)}`;
+ el.querySelector('.aiph b').innerHTML=`<i>✦</i> AI Math · ${src==='sel'?'bagian dipilih':'halaman '+(cur.pi+1)}`;
  el.hidden=false;aipRender();aipPlace();loadKatex();
  try{const im=await aiCrop(src);if(AIP&&AIP.el===el){AIP.img=im;aipRender()}}catch(e){console.warn(e);toast('Gagal menyiapkan gambar catatan')}
 }
@@ -1353,20 +1368,22 @@ function aipRender(){
  const st=AIP;if(!st)return;const b=st.el.querySelector('.aipb'),on=aiOn(),f=st.el.querySelector('.aipf');
  f.querySelector('input').disabled=!on||st.busy;f.querySelector('button').disabled=!on||st.busy;
  let h=st.img?`<img class="aipcrop" src="${st.img.url}" alt="Bagian catatan yang akan dikirim">`:`<div class="aiload"><i></i><i></i><i></i>Menyiapkan gambar…</div>`;
- if(!on){
-  h+=`<div class="aipset"><p><b>AI belum tersambung.</b> Supaya Claude bisa menjawab langsung di sini, NoteFlow butuh server AI milikmu sendiri (Cloudflare Worker gratis + kunci API Anthropic). Panduannya ada di README repo NoteFlow.</p><button class="pri" data-p="setup">Sambungkan AI</button><button class="sec" data-p="share">Atau kirim ke aplikasi Claude</button></div>`;
+ if(!on&&AIBW){h+=`<div class="aiload"><i></i><i></i><i></i>Menyambungkan AI Math ke akun Claude-mu…</div>`}
+ else if(!on){
+  h+=`<div class="aipset"><p><b>AI Math langsung jalan di NoteFlow versi Claude</b> (pakai akun Claude-mu, tanpa kunci API). Di aplikasi yang dipasang dari GitHub ini, AI butuh server sendiri dulu.</p><button class="pri" data-p="open">Buka NoteFlow di Claude</button><button class="sec" data-p="setup">Sambungkan server AI sendiri</button><button class="sec" data-p="share">Kirim gambar ini ke aplikasi Claude</button></div>`;
  }else{
-  if(!st.msgs.length)h+=`<div class="aipchips">${AIQ.map(([k,n])=>`<button data-q="${k}" ${st.img?'':'disabled'}>${n}</button>`).join('')}</div><p class="aipnote">Gambar di atas baru dikirim ke Claude (Anthropic) lewat server AI-mu saat kamu menekan tombol atau mengirim pertanyaan.</p>`;
+  if(!st.msgs.length)h+=`<div class="aipchips">${AIQ.map(([k,n])=>`<button data-q="${k}" ${st.img?'':'disabled'}>${n}</button>`).join('')}</div><p class="aipnote">Gambar di atas baru dikirim ke Claude saat kamu menekan tombol atau mengirim pertanyaan${AIB?' (lewat akun Claude-mu)':' (lewat server AI-mu)'}.</p>`;
   st.msgs.forEach((m,i)=>{
    if(m.role==='user')h+=`<div class="aimsg u">${esc(m.show)}</div>`;
    else h+=`<div class="aimsg a">${mdHtml(m.text)}${m.cut?'<p class="aipnote">Jawaban terpotong karena terlalu panjang. Minta “lanjutkan” kalau perlu.</p>':''}<div class="aact"><button data-ins="${i}">Sisipkan ke catatan</button><button data-cp="${i}">Salin</button></div></div>`;
   });
-  if(st.busy)h+=`<div class="aiload"><i></i><i></i><i></i>Claude sedang membaca catatanmu…</div>`;
+  if(st.busy)h+=st.live?`<div class="aimsg a live">${mdHtml(st.live)}</div>`:`<div class="aiload"><i></i><i></i><i></i>Claude sedang membaca catatanmu…</div>`;
   if(st.err)h+=`<div class="aimsg err">${esc(st.err)} <div class="aact"><button data-p="retry">Coba lagi</button></div></div>`;
   if(st.msgs.length&&!st.busy)h+=`<div class="aipchips" style="margin-top:4px">${[['lagi','Petunjuk berikutnya'],['sederhana','Lebih sederhana'],['contoh','Contoh lain']].map(([k,n])=>`<button data-f="${k}">${n}</button>`).join('')}</div>`;
  }
  b.innerHTML=h;
  b.querySelector('[data-p=setup]')?.addEventListener('click',()=>aiSetup());
+ b.querySelector('[data-p=open]')?.addEventListener('click',()=>window.open(NF_CLAUDE,'_blank','noopener'));
  b.querySelector('[data-p=share]')?.addEventListener('click',()=>{const s=st.src==='sel'&&sel;aipClose();aiSheet();if(!s&&AIS)AIS.src='pages'});
  b.querySelector('[data-p=retry]')?.addEventListener('click',()=>{st.err='';const last=st.msgs[st.msgs.length-1];if(last&&last.role==='user'){st.msgs.pop();aipSend(last.show,last.q)}else aipRender()});
  b.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{const q=AIQ.find(a=>a[0]===x.dataset.q);aipSend(q[1],q[2])});
@@ -1382,6 +1399,20 @@ async function aipSend(show,q){
  const msgs=st.msgs.map((m,i)=>m.role==='user'?{role:'user',content:i===0?[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:st.img.b64}},{type:'text',text:m.q}]:m.q}:{role:'assistant',content:m.text});
  const my=st.gen,ac=new AbortController(),to=setTimeout(()=>ac.abort(),150000);
  let err='';
+ if(AIB){
+  st.live='';let tq=0;
+  try{
+   const conv=st.msgs.map((m,i)=>m.role==='user'?{role:'user',content:(i===0?AI_SYS+'\n\nPermintaan: ':'')+m.q}:{role:'assistant',content:m.text});
+   const bin=atob(st.img.b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+   const r=await AIB(conv,{images:[new Blob([u8],{type:'image/jpeg'})],cache:false,modelTier:c.model==='claude-sonnet-5-5'?'complex':'default',signal:ac.signal,onText:({text})=>{if(!AIP||AIP.gen!==my||!text||(text.length<20&&/^Thinking/.test(text)))return;st.live=text;const t=performance.now();if(t-tq>120){tq=t;const el=st.el.querySelector('.aimsg.live');if(el){el.innerHTML=mdHtml(text);const b=st.el.querySelector('.aipb');b.scrollTop=b.scrollHeight}else aipRender()}}});
+   if(!AIP||AIP.gen!==my)return;
+   if(!r||!r.text)err='Claude tidak mengirim jawaban. Coba lagi.';
+   else{await loadKatex();if(!AIP||AIP.gen!==my)return;st.msgs.push({role:'assistant',text:r.text,cut:!!r.truncated})}
+  }catch(e){if(!AIP||AIP.gen!==my)return;err=e&&e.code==='not_granted'?'Izin AI belum diberikan. Ketuk Coba lagi lalu izinkan.':e&&e.code==='rate_limited'?'Batas pemakaian Claude-mu sedang penuh. Coba lagi beberapa saat lagi.':(e&&e.name==='AbortError'?'Terlalu lama menunggu jawaban. Coba lagi.':'AI Math gagal menjawab'+(e&&e.message?': '+e.message:'.')+' Coba lagi.')}
+  finally{clearTimeout(to)}
+  if(!AIP||AIP.gen!==my)return;
+  st.live='';st.busy=false;st.err=err;aipRender();return;
+ }
  try{
   const r=await fetch(c.url,{method:'POST',headers:{'Content-Type':'application/json','X-NoteFlow-Code':c.code},body:JSON.stringify({model:c.model,messages:msgs}),signal:ac.signal});
   const d=await r.json().catch(()=>({}));
@@ -1396,6 +1427,7 @@ async function aipSend(show,q){
 }
 function aiSetup(){
  const c=aiCfg();
+ if(AIB){openSheet(`<h3>✦ Pengaturan AI Math</h3><p class="mutp">Tersambung lewat akun Claude-mu ✓ Tidak perlu server atau kunci API. Pemakaiannya ikut batas paket Claude-mu.</p><h4>Mode</h4><div class="seg"><button data-m="claude-haiku-5-5" aria-pressed="${c.model!=='claude-sonnet-5-5'}">Cepat</button><button data-m="claude-sonnet-5-5" aria-pressed="${c.model==='claude-sonnet-5-5'}">Teliti</button></div><p class="mutp" style="font-size:12.5px;margin-top:6px">Teliti memakai model yang lebih kuat untuk soal sulit, tapi lebih lama dan lebih cepat menghabiskan batas pemakaian.</p><div class="acts"><button class="pri" data-save>Simpan</button></div>`,s=>{let model=c.model;s.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{model=b.dataset.m;s.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b))});s.querySelector('[data-save]').onclick=()=>{lsSet(AIK,{...c,model});closeSheet();toast('Pengaturan AI Math disimpan')}});return}
  openSheet(`<h3>✦ Pengaturan AI</h3><p class="mutp">Tanya AI memakai server kecil milikmu sendiri (Cloudflare Worker) yang menyimpan kunci API Anthropic dengan aman. Kunci API <b>tidak</b> pernah dimasukkan ke aplikasi ini.</p>
  <h4>Alamat server AI</h4><input type="text" id="aiU" inputmode="url" placeholder="https://noteflow-ai.namamu.workers.dev" value="${esc(c.url)}" autocapitalize="off" spellcheck="false">
  <h4>Kode akses</h4><input type="password" autocomplete="off" id="aiC" placeholder="kode yang kamu isi di ACCESS_CODE" value="${esc(c.code)}" autocapitalize="off" spellcheck="false">
