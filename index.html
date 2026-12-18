@@ -1468,7 +1468,7 @@ function aiSetup(){
 function aiSetupGem(){
  const c=aiCfg(),gm=c.gmodel||'gemini-3.8-flash';
  openSheet(`<h3>✦ AI Math · Gemini gratis</h3><p class="mutp">Ambil kunci gratis di <b>aistudio.google.com</b> → <b>Get API key</b> → <b>Create API key</b>, lalu tempel di sini. Kunci hanya tersimpan di perangkat ini.</p>
- <h4>Kunci API Gemini</h4><input type="password" autocomplete="off" id="gK" placeholder="tempel kunci (biasanya diawali AIza…)" value="${esc(c.gkey||'')}" autocapitalize="off" spellcheck="false">
+ <h4>Kunci API Gemini</h4><input type="password" autocomplete="off" id="gK" placeholder="tempel kunci (diawali AQ. atau AIza)" value="${esc(c.gkey||'')}" autocapitalize="off" spellcheck="false">
  <h4>Model</h4><div class="seg">${GEM_MODELS.map(([k,n])=>`<button data-gm="${k}" aria-pressed="${gm===k}">${n}</button>`).join('')}</div><p class="mutp" id="gMd" style="font-size:12.5px;margin-top:6px">${GEM_MODELS.find(m=>m[0]===gm)?.[2]||''}</p>
  <label class="chk"><input type="checkbox" id="gOk" ${c.gok?'checked':''}><span>Aku paham: bagian catatan yang kupilih dikirim ke Google Gemini saat aku bertanya, dan di versi gratis Google boleh memakainya untuk meningkatkan produknya. Aku tidak akan memilih catatan pribadi.</span></label>
  <p class="aitest" id="gT"></p>
