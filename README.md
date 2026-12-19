@@ -53,7 +53,13 @@ Paling gampang pakai laptop atau PC, tapi bisa juga dari tablet (buka github.com
 
 ---
 
-## Baru di v18: ∑ Jadi rumus lebih kilat
+## Baru di v19: perbaikan ∑ Jadi rumus + tombol update
+
+- Kotak LaTeX tidak lagi berisi contoh abu-abu yang mirip perintah. Selama AI membaca, kotaknya terkunci dan bertuliskan "Hasil dari AI akan muncul di sini otomatis".
+- Kalau AI tidak menjawab dalam **40 detik**, muncul pesan jelas dan tombol **Coba lagi** (dulu berputar terus).
+- **⋯ → Periksa update** (paling bawah): menampilkan versi NoteFlow dan memaksa mengambil versi terbaru. Catatanmu tidak terhapus.
+
+## v18: ∑ Jadi rumus lebih kilat
 
 - **Mode Kilat** (bawaan): menyalin rumus memakai model ringan (Gemini 3.5 Flash-Lite dengan berpikir minimal, atau Claude Haiku), karena tugasnya cuma menyalin, bukan menyelesaikan. Ganti ke **Teliti** di **⋯ → Pengaturan AI** kalau tulisanmu sering salah dibaca.
 - Pembuat notasi rumus (± 680 KB) sekarang **diunduh duluan** begitu kamu melingkari sesuatu, jadi tidak menunggu lagi saat menekan ∑.

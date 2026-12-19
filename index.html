@@ -453,7 +453,9 @@ let installEv=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;$('#instBtn').hidden=false});
 $('#instBtn').onclick=async()=>{if(!installEv)return;installEv.prompt();try{await installEv.userChoice}catch(e){}installEv=null;$('#instBtn').hidden=true};
 window.addEventListener('appinstalled',()=>{$('#instBtn').hidden=true;toast('NoteFlow terpasang!')});
-if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn(e)));
+const APP_V='v19';
+if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{try{r.update()}catch(e){}}).catch(e=>console.warn(e)));
+async function forceUpdate(){toast('Mengambil versi terbaru…');try{if(window.caches){for(const k of await caches.keys())await caches.delete(k)}if(navigator.serviceWorker){for(const r of await navigator.serviceWorker.getRegistrations())await r.update().catch(()=>{})}}catch(e){}setTimeout(()=>location.reload(),300)}
 
 /* ---------- rak buku ---------- */
 let filt='all',cur={nb:null,pi:0};
@@ -1159,7 +1161,8 @@ function moreMenu(){
  <p style="margin:-4px 0 6px;font-size:13px;color:var(--mut)">Mati = stylus untuk menulis, jari untuk geser & zoom. Otomatis mati saat stylus aktif (Apple Pencil, S Pen, pena USI) terdeteksi.</p>
  <div class="row"><span>Tahan untuk membuat bentuk</span><button class="tg" data-tg="hold" aria-pressed="${cfg.hold}" aria-label="Tahan untuk membuat bentuk"></button></div>
  <p style="margin:-4px 0 6px;font-size:13px;color:var(--mut)">Selesai menggambar, tahan sebentar: lingkaran, kotak, dan garis dirapikan.</p>
- <p style="margin:10px 0 0;font-size:13px;color:var(--mut)">Gestur: cubit dua jari untuk zoom & geser · ketuk 2 jari = urungkan · ketuk 3 jari = ulangi.</p>`,s=>{
+ <p style="margin:10px 0 0;font-size:13px;color:var(--mut)">Gestur: cubit dua jari untuk zoom & geser · ketuk 2 jari = urungkan · ketuk 3 jari = ulangi.</p>
+ <div class="row" style="margin-top:10px"><span style="color:var(--mut);font-size:13px">NoteFlow ${APP_V}</span><button class="sec" data-a="upd" style="height:36px;padding:0 12px">Periksa update</button></div>`,s=>{
   s.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{const k=b.dataset.tg;cfg[k]=!cfg[k];b.setAttribute('aria-pressed',cfg[k]);saveCfg()});
   s.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{cfg.view=b.dataset.view;saveCfg();s.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===b));fit()});
   s.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
@@ -1171,6 +1174,7 @@ function moreMenu(){
    if(a==='aiset')aiSetup();
    if(a==='aishare')aiSheet();
    if(a==='crop')cropStart();
+   if(a==='upd'){forceUpdate();return}
    if(a==='pngall')exportAllPNG();
    if(a==='paste')paste();
    if(a==='clr')clearPage();
@@ -1242,12 +1246,12 @@ function mathOpen(){
  openSheet(`<h3>∑ ${one?'Edit rumus':'Jadi rumus'}</h3>
  <div class="mxpv" aria-live="polite"><div class="aiload"><i></i><i></i><i></i>${one?'Memuat rumus…':'AI sedang membaca tulisanmu…'} <span data-tm>0 dtk</span></div></div>
  <h4>LaTeX <small style="font-weight:500;color:var(--mut)">(boleh dikoreksi kalau ada yang salah baca)</small></h4>
- <textarea id="mxT" rows="3" spellcheck="false" autocapitalize="off" placeholder="\\int \\frac{dx}{x+\\sqrt{x}}"></textarea>
- <p class="aitest" id="mxE"></p>
+ <textarea id="mxT" rows="3" spellcheck="false" autocapitalize="off" ${one?'':'readonly'} placeholder="${one?'':'Hasil dari AI akan muncul di sini otomatis — tunggu sebentar…'}"></textarea>
+ <p class="aitest" id="mxE"></p><button class="sec" data-retry hidden style="width:100%;height:40px;margin-bottom:8px">Coba lagi</button>
  ${one?'':'<div class="seg"><button data-mm="replace" aria-pressed="true">Ganti tulisan</button><button data-mm="below" aria-pressed="false">Taruh di bawahnya</button></div>'}
  <div class="acts"><button class="sec" data-x>Batal</button><button class="pri" data-ok disabled>Sisipkan rumus</button></div>`,s=>{
   const T=s.querySelector('#mxT'),PV=s.querySelector('.mxpv'),E=s.querySelector('#mxE'),OK=s.querySelector('[data-ok]');let tq=0,ready=false;
-  const show=()=>{if(!ready)return;const t=cleanTex(T.value);E.textContent='';E.className='aitest';if(!t){PV.innerHTML='<p class="mutp">Tulis LaTeX di bawah.</p>';OK.disabled=true;return}
+  const show=()=>{if(!ready)return;const t=cleanTex(T.value);if(!t){PV.innerHTML='<p class="mutp">Belum ada rumus.</p>';OK.disabled=true;return}E.textContent='';E.className='aitest';
    try{const {str}=texSvg(t,'currentColor');PV.innerHTML=str;OK.disabled=false}catch(e){PV.innerHTML='';E.className='aitest bad';E.textContent=e.message;OK.disabled=true}};
   T.oninput=()=>{clearTimeout(tq);tq=setTimeout(show,250)};
   s.querySelector('[data-x]').onclick=()=>{job.alive=false;closeSheet()};
@@ -1256,7 +1260,12 @@ function mathOpen(){
   const t0=performance.now(),tk=setInterval(()=>{const e=s.querySelector('[data-tm]');if(!job.alive||!e){clearInterval(tk);return}e.textContent=Math.round((performance.now()-t0)/1000)+' dtk'},1000);
   (async()=>{
    const mj=loadMathJax();let tex=one?one.tex:'';
-   if(!one){try{const im=await aiCrop('sel',900),r=await aiOnce(im.b64,MATH_Q,true);tex=cleanTex(r);if(!tex)throw new Error('AI tidak mengenali rumus di sini. Tulis LaTeX-nya sendiri, atau pilih bagian lain.')}catch(e){if(!job.alive)return;E.className='aitest bad';E.textContent=(e&&e.message)||'Gagal membaca tulisan.'}}
+   const RT=s.querySelector('[data-retry]');
+   const read=async()=>{RT.hidden=true;E.textContent='';E.className='aitest';T.readOnly=true;T.placeholder='Hasil dari AI akan muncul di sini otomatis — tunggu sebentar…';
+    try{const im=await aiCrop('sel',900);const r=await Promise.race([aiOnce(im.b64,MATH_Q,true),new Promise((_,no)=>setTimeout(()=>no(new Error('AI terlalu lama menjawab (lebih dari 40 detik). Cek internet lalu ketuk Coba lagi.')),40000))]);const t=cleanTex(r);if(!t)throw new Error('AI tidak mengenali rumus di sini. Coba lingkari lebih rapat, atau ketik LaTeX-nya sendiri.');return t}
+    catch(e){if(!job.alive)return '';E.className='aitest bad';E.textContent=(e&&e.message)||'Gagal membaca tulisan.';RT.hidden=false;T.readOnly=false;T.placeholder='Atau ketik LaTeX-nya sendiri di sini';PV.innerHTML='';return ''}};
+   RT.onclick=async()=>{PV.innerHTML='<div class="aiload"><i></i><i></i><i></i>AI sedang membaca tulisanmu…</div>';const t=await read();if(!job.alive)return;if(t){T.value=t;T.readOnly=false;show()}};
+   if(!one){tex=await read();if(tex)T.readOnly=false}
    if(!job.alive)return;T.value=tex;
    if(!(await mj)){if(!job.alive)return;PV.innerHTML='';E.className='aitest bad';E.textContent='Pembuat notasi matematika gagal dimuat. Cek internet lalu coba lagi.';return}
    if(!job.alive)return;ready=true;show();if(!tex)T.focus();
