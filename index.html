@@ -1468,7 +1468,9 @@ Aturan:
 - Tulis matematika dengan LaTeX: $...$ di dalam kalimat, $$...$$ untuk baris sendiri.
 - Langkah matematika ditulis ke bawah satu per satu, tanpa melompati proses aljabar.
 - Kalau ada yang keliru, tunjukkan bagian yang salah dan alasannya.
-- Pakai analogi atau contoh bila membantu. Utamakan inti, tanpa basa-basi.`;
+- Pakai analogi atau contoh bila membantu. Utamakan inti, tanpa basa-basi.
+- Jawab RINGKAS tapi tetap benar dan lengkap langkahnya: tanpa pembuka, tanpa mengulang soal, tanpa ringkasan penutup. Satu analogi cukup. Untuk penjelasan konsep, usahakan di bawah ±200 kata kecuali diminta lebih panjang.
+- Sebelum menulis hasil akhir, cek ulang hitunganmu dalam hati supaya jawabannya benar.`;
 const AIQ=[
  ['jelaskan','Jelaskan','Jelaskan isi catatan/soal di gambar ini: konsep apa yang dipakai, lalu uraikan langkah demi langkah. Kalau ada yang keliru, tunjukkan bagian yang salah dan alasannya.'],
  ['petunjuk','Kasih petunjuk','Ini soal yang sedang kukerjakan. JANGAN beri jawaban lengkap. Sebutkan konsep yang dipakai, lalu beri SATU petunjuk kecil pertama saja, dan minta aku mencoba dulu. Kalau aku minta petunjuk lagi, beri petunjuk berikutnya.'],
@@ -1570,7 +1572,7 @@ function aipRender(){
    if(m.role==='user')h+=`<div class="aimsg u">${esc(m.show)}</div>`;
    else h+=`<div class="aimsg a">${mdHtml(m.text)}${m.cut?'<p class="aipnote">Jawaban terpotong karena terlalu panjang. Minta “lanjutkan” kalau perlu.</p>':''}<div class="aact"><button data-ins="${i}">Sisipkan ke catatan</button><button data-cp="${i}">Salin</button></div></div>`;
   });
-  if(st.busy)h+=st.live?`<div class="aimsg a live">${mdHtml(st.live)}</div>`:`<div class="aiload"><i></i><i></i><i></i>Claude sedang membaca catatanmu…</div>`;
+  if(st.busy)h+=st.live?`<div class="aimsg a live">${mdHtml(st.live)}</div>`:`<div class="aiload"><i></i><i></i><i></i>${aiProv()==='gemini'?'Gemini':'Claude'} sedang berpikir… <span data-tm>${Math.max(0,Math.round((performance.now()-(st.t0||performance.now()))/1000))} dtk</span></div>`;
   if(st.err)h+=`<div class="aimsg err">${esc(st.err)} <div class="aact"><button data-p="retry">Coba lagi</button></div></div>`;
   if(st.msgs.length&&!st.busy)h+=`<div class="aipchips" style="margin-top:4px">${[['lagi','Petunjuk berikutnya'],['sederhana','Lebih sederhana'],['contoh','Contoh lain']].map(([k,n])=>`<button data-f="${k}">${n}</button>`).join('')}</div>`;
  }
@@ -1589,7 +1591,8 @@ function aipRender(){
 async function aipSend(show,q){
  const st=AIP;if(!st||st.busy)return;if(!st.img){toast('Gambar catatan belum siap');return}
  const c=aiCfg(),first=!st.msgs.some(m=>m.role==='user');
- st.msgs.push({role:'user',show,q});st.busy=true;st.err='';aipRender();
+ st.msgs.push({role:'user',show,q});st.busy=true;st.err='';st.t0=performance.now();aipRender();
+ {const tk=setInterval(()=>{if(!AIP||AIP!==st||!st.busy){clearInterval(tk);return}const e=st.el.querySelector('[data-tm]');if(e)e.textContent=Math.round((performance.now()-st.t0)/1000)+' dtk'},1000)}
  const msgs=st.msgs.map((m,i)=>m.role==='user'?{role:'user',content:i===0?[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:st.img.b64}},{type:'text',text:m.q}]:m.q}:{role:'assistant',content:m.text});
  const my=st.gen,ac=new AbortController(),to=setTimeout(()=>ac.abort(),150000);
  let err='';
@@ -1679,7 +1682,7 @@ function ckErr(status,d){const m=(d&&d.error&&d.error.message)||'';
  if(status===429)return 'Terlalu banyak permintaan ke Claude. Tunggu sebentar lalu coba lagi.';
  if(status===529||status>=500)return 'Server Claude sedang sibuk. Coba lagi sebentar lagi.';
  return 'Claude error '+status+(m?': '+m:'')}
-function aiSetupClaude(){
+function aiSetupClaude(fromHub){
  const c=aiCfg(),cm=c.cmodel||'claude-haiku-5-5';
  openSheet(`<h3>✦ Claude (kunci API)</h3><p class="mutp">Buat kunci di <b>platform.claude.com</b> → <b>API Keys</b> → <b>Create Key</b> (isi kredit dulu di <b>Billing</b>, minimal $5). Tempel di sini. Kunci hanya tersimpan di perangkat ini.</p>
  <h4>Kunci API Claude</h4><input type="password" autocomplete="off" id="cK" placeholder="sk-ant-…" value="${esc(c.ckey||'')}" autocapitalize="off" spellcheck="false">
@@ -1693,7 +1696,7 @@ function aiSetupClaude(){
    try{const r=await fetch(CK_API+'models/'+encodeURIComponent(model),{headers:ckHead(k)});const d=await r.json().catch(()=>({}));
     if(r.ok){T.className='aitest ok';T.textContent='Kunci berfungsi ✓ · '+(d.display_name||model)}else{T.className='aitest bad';T.textContent=ckErr(r.status,d)}}
    catch(e){T.className='aitest bad';T.textContent='Tidak bisa menghubungi Claude. Cek internet.'}};
-  s.querySelector('[data-save]').onclick=()=>{const k=key();if(k.length<20){T.className='aitest bad';T.textContent='Tempel kunci Claude dulu.';return}if(!s.querySelector('#cOk').checked){T.className='aitest bad';T.textContent='Centang persetujuan dulu.';return}lsSet(AIK,{...aiCfg(),ckey:k,cmodel:model,cok:true});closeSheet();toast('Claude tersambung');if(AIP)aipRender();setTimeout(aiSetup,80)};
+  s.querySelector('[data-save]').onclick=()=>{const k=key();if(k.length<20){T.className='aitest bad';T.textContent='Tempel kunci Claude dulu.';return}if(!s.querySelector('#cOk').checked){T.className='aitest bad';T.textContent='Centang persetujuan dulu.';return}lsSet(AIK,{...aiCfg(),ckey:k,cmodel:model,cok:true});closeSheet();toast('Claude tersambung');if(AIP)aipRender();if(fromHub===true)setTimeout(aiSetup,80)};
   s.querySelector('[data-off]').onclick=()=>{lsSet(AIK,{...aiCfg(),ckey:'',cok:false});closeSheet();toast('Kunci Claude dihapus');if(AIP)aipRender()};
  })}
 const PROV_N={gemini:'Gemini',ckey:'Claude',worker:'Server Claude'};
@@ -1707,7 +1710,7 @@ function aiHub(){
  ${row('worker','Server Claude sendiri','Lanjutan · Cloudflare Worker',aiWk())}
  ${pick('chat','✦ AI Math (jelaskan, petunjuk, periksa) pakai')}${pick('math','∑ Jadi rumus pakai')}
  <div class="acts"><button class="pri" data-x>Selesai</button></div>`,s=>{
-  s.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const k=b.dataset.set;closeSheet();setTimeout(k==='gemini'?aiSetupGem:k==='ckey'?aiSetupClaude:aiSetupWorker,60)});
+  s.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const k=b.dataset.set;closeSheet();setTimeout(()=>(k==='gemini'?aiSetupGem:k==='ckey'?aiSetupClaude:aiSetupWorker)(true),60)});
   s.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{lsSet(AIK,{...aiCfg(),['r_'+b.dataset.rt]:b.dataset.pv});s.querySelectorAll(`[data-rt="${b.dataset.rt}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));if(AIP)aipRender()});
   s.querySelector('[data-x]').onclick=closeSheet;
  })}
@@ -1715,7 +1718,7 @@ function aiSetup(){
  const c=aiCfg();
  if(AIB){openSheet(`<h3>✦ Pengaturan AI Math</h3><p class="mutp">Tersambung lewat akun Claude-mu ✓ Tidak perlu server atau kunci API. Pemakaiannya ikut batas paket Claude-mu.</p><h4>Mode</h4><div class="seg"><button data-m="claude-haiku-5-5" aria-pressed="${c.model!=='claude-sonnet-5-5'}">Cepat</button><button data-m="claude-sonnet-5-5" aria-pressed="${c.model==='claude-sonnet-5-5'}">Teliti</button></div><p class="mutp" style="font-size:12.5px;margin-top:6px">Teliti memakai model yang lebih kuat untuk soal sulit, tapi lebih lama dan lebih cepat menghabiskan batas pemakaian.</p><div class="acts"><button class="pri" data-save>Simpan</button></div>`,s=>{let model=c.model;s.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{model=b.dataset.m;s.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b))});s.querySelector('[data-save]').onclick=()=>{lsSet(AIK,{...c,model});closeSheet();toast('Pengaturan AI Math disimpan')}});return}
  aiHub()}
-function aiSetupGem(){
+function aiSetupGem(fromHub){
  const c=aiCfg(),gm=c.gmodel||'gemini-3.8-flash';
  openSheet(`<h3>✦ AI Math · Gemini gratis</h3><p class="mutp">Ambil kunci gratis di <b>aistudio.google.com</b> → <b>Get API key</b> → <b>Create API key</b>, lalu tempel di sini. Kunci hanya tersimpan di perangkat ini.</p>
  <h4>Kunci API Gemini</h4><input type="password" autocomplete="off" id="gK" placeholder="tempel kunci (diawali AQ. atau AIza)" value="${esc(c.gkey||'')}" autocapitalize="off" spellcheck="false">
@@ -1732,7 +1735,7 @@ function aiSetupGem(){
    try{const r=await fetch(GEM_API+encodeURIComponent(model),{headers:{'x-goog-api-key':k}});const d=await r.json().catch(()=>({}));
     if(r.ok){T.className='aitest ok';T.textContent='Kunci berfungsi ✓ · '+(d.displayName||model)}else{T.className='aitest bad';T.textContent=gemErr(r.status,d)}}
    catch(e){T.className='aitest bad';T.textContent='Tidak bisa menghubungi Google. Cek internet.'}};
-  s.querySelector('[data-save]').onclick=()=>{const k=key();if(k.length<20){T.className='aitest bad';T.textContent='Tempel kunci Gemini dulu.';return}if(!s.querySelector('#gOk').checked){T.className='aitest bad';T.textContent='Centang persetujuan dulu.';return}lsSet(AIK,{...aiCfg(),gkey:k,gmodel:model,gfast:fast,gnothink:false,gok:true});closeSheet();toast('AI Math tersambung ke Gemini');if(AIP)aipRender();setTimeout(aiSetup,80)};
+  s.querySelector('[data-save]').onclick=()=>{const k=key();if(k.length<20){T.className='aitest bad';T.textContent='Tempel kunci Gemini dulu.';return}if(!s.querySelector('#gOk').checked){T.className='aitest bad';T.textContent='Centang persetujuan dulu.';return}lsSet(AIK,{...aiCfg(),gkey:k,gmodel:model,gfast:fast,gnothink:false,gok:true});closeSheet();toast('AI Math tersambung ke Gemini');if(AIP)aipRender();if(fromHub===true)setTimeout(aiSetup,80)};
   s.querySelector('[data-off]').onclick=()=>{lsSet(AIK,{...aiCfg(),gkey:'',gok:false,prov:aiWk()?'worker':''});closeSheet();toast('Kunci Gemini dihapus');if(AIP)aipRender()};
  })}
 function aiSetupWorker(){

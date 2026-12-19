@@ -53,7 +53,13 @@ Paling gampang pakai laptop atau PC, tapi bisa juga dari tablet (buka github.com
 
 ---
 
-## Baru di v16: Claude + Gemini sekaligus
+## Baru di v17: jawaban AI lebih cepat, tetap benar
+
+- AI diminta menjawab **ringkas tapi langkahnya tetap lengkap** (tanpa pembuka, tanpa mengulang soal), dan **mengecek ulang hitungannya** sebelum menulis hasil. Jawaban lebih pendek = selesai lebih cepat.
+- Saat menunggu, jendela AI menampilkan **berapa detik** AI sudah berpikir.
+- Tips: lingkari **satu soal saja**, bukan satu halaman — gambar lebih kecil, AI lebih cepat dan lebih fokus.
+
+## v16: Claude + Gemini sekaligus
 
 - **⋯ → Pengaturan AI** sekarang berisi daftar AI: **Gemini** (gratis), **Claude** (kunci API), dan **Server Claude** (lanjutan).
 - **Claude dengan kunci API**: buat kunci di platform.claude.com → API Keys (isi kredit dulu di Billing, minimal $5) → tempel di **Claude (Anthropic) → Atur** → **Tes kunci** → centang → **Simpan**. Tidak perlu Cloudflare.

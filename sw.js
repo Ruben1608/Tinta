@@ -1,6 +1,6 @@
 // Service worker NoteFlow: membuat aplikasi tetap bisa dibuka tanpa internet.
 // Ganti angka versi setiap kali kamu mengubah file, supaya cache lama dibuang.
-const VERSION = 'noteflow-v16';
+const VERSION = 'noteflow-v17';
 const CORE = [
   './',
   './index.html',
