@@ -175,7 +175,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 #selbar{position:absolute;z-index:4;display:flex;align-items:center;gap:2px;background:var(--ink);color:var(--bar);border-radius:12px;padding:4px;box-shadow:0 8px 24px -8px rgba(0,0,0,.5);flex-wrap:wrap;max-width:calc(100% - 16px)}
 #selbar button{height:38px;padding:0 10px;font-size:14px;font-weight:600;border-radius:9px}
 #selbar button:hover{background:rgba(127,127,127,.25)}
-#selbar .aib{background:var(--acc);color:#fff;margin-right:2px}#selbar .aib:hover{background:var(--acc)}
+#selbar .aib{background:var(--acc);color:#fff;margin-right:2px}#selbar .aib:hover{background:var(--acc)}#selbar .mxb{background:#2f8f74}#selbar .mxb:hover{background:#2f8f74}
+.mxpv{min-height:64px;display:grid;place-items:center;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);overflow-x:auto;color:var(--ink);margin-bottom:6px}.mxpv svg{max-width:100%;height:auto}
+#mxT{width:100%;box-sizing:border-box;font:14px/1.45 ui-monospace,monospace;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;resize:vertical}
 #selbar .dot{width:30px;padding:0;display:grid;place-items:center}
 #selbar .dot i{width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}
 .pgold{display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid var(--line)}
@@ -875,7 +877,7 @@ function clearSel(){sel=null;$('#selbar').hidden=true;drawLive()}
 const selColors=()=>[...new Set([...cfg.pen.cs,'#1b1d22','#2f6bff','#e5383b','#12a37f','#f2a900','#ffffff'])].slice(0,7);
 function placeSelBar(){
  const bar=$('#selbar');if(!sel){bar.hidden=true;return}
- if(bar.hidden){bar.innerHTML=`<button class="aib" data-s="ai">✦ AI Math</button><button data-s="del">Hapus</button><button data-s="cut">Potong</button><button data-s="copy">Salin</button><button data-s="dup">Duplikat</button>${selColors().map(c=>`<button class="dot" data-c="${c}" style="--c:${c}" aria-label="Warna ${c}"><i></i></button>`).join('')}`;bar.hidden=false}
+ if(bar.hidden){const isTex=sel.items.length===1&&!!sel.items[0].tex;bar.innerHTML=`<button class="aib" data-s="ai">✦ AI Math</button><button class="aib mxb" data-s="math">∑ ${isTex?'Edit rumus':'Jadi rumus'}</button><button data-s="del">Hapus</button><button data-s="cut">Potong</button><button data-s="copy">Salin</button><button data-s="dup">Duplikat</button>${selColors().map(c=>`<button class="dot" data-c="${c}" style="--c:${c}" aria-label="Warna ${c}"><i></i></button>`).join('')}`;bar.hidden=false}
  const b=selBox(),sx=b[0]*V.s+V.x,sy=b[1]*V.s+V.y,ey=b[3]*V.s+V.y,bw=bar.offsetWidth,bh=bar.offsetHeight;
  let top=sy-bh-10;if(top<6)top=Math.min(H-bh-6,ey+14);
  bar.style.left=clamp(sx,8,Math.max(8,W-bw-8))+'px';bar.style.top=clamp(top,6,Math.max(6,H-bh-6))+'px';
@@ -886,6 +888,7 @@ $('#selbar').addEventListener('click',e=>{
  if(b.dataset.c){pushHist();for(const it of sel.items){if(it.t==='s'&&it.k==='hl')continue;if(it.t!=='i')it.c=b.dataset.c;if(it.fc)it.fc=b.dataset.c}touchPg(pg);redraw();return}
  const a=b.dataset.s;
  if(a==='ai'){aipOpen('sel');return}
+ if(a==='math'){mathOpen();return}
  if(a==='copy'||a==='cut'){clip=structuredClone(sel.items);toast(a==='cut'?'Dipotong':'Disalin — tempel dari menu ⋯')}
  if(a==='del'||a==='cut'){pushHist();const s=new Set(sel.items);pg.items=pg.items.filter(i=>!s.has(i));clearSel();touchPg(pg);redraw()}
  if(a==='dup'){pushHist();const cp=structuredClone(sel.items);cp.forEach(it=>moveItem(it,24,24));pg.items.push(...cp);sel={items:cp};$('#selbar').hidden=true;touchPg(pg);redraw()}
@@ -1191,6 +1194,81 @@ async function exportPDF(){
  const nb=NB(),{jsPDF}=window.jspdf,k=595.28/PW;let doc=null;
  for(const id of nb.pages){const pg=S.pages[id];if(!pg)continue;const cv=await renderPage(pg,2),w=cv.width,h=cv.height,o=w>h?'l':'p',kk=INF(pg)?Math.min(k/2,1190/Math.max(w,h)):k/2,f=[w*kk,h*kk];if(!doc)doc=new jsPDF({orientation:o,unit:'pt',format:f});else doc.addPage(f,o);doc.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',0,0,f[0],f[1])}
  saveFile(safeName(nb.t)+'.pdf',doc.output('blob'));
+}
+
+/* ---------- ∑ Jadi rumus: tulisan tangan → notasi matematika ---------- */
+let MJX=null;
+function loadMathJax(){
+ if(window.MathJax&&window.MathJax.tex2svg)return Promise.resolve(true);
+ if(!MJX)MJX=new Promise(res=>{window.MathJax={svg:{fontCache:'none'},startup:{typeset:false,ready(){window.MathJax.startup.defaultReady();res(true)}}};const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js';sc.onerror=()=>{MJX=null;res(false)};document.head.appendChild(sc)});
+ return Promise.race([MJX,new Promise(r=>setTimeout(()=>r(false),20000))]);
+}
+function texSvg(tex,col){
+ const node=window.MathJax.tex2svg(tex,{display:true}),svg=node.querySelector('svg');if(!svg)throw new Error('Rumus tidak bisa ditampilkan');
+ const er=node.querySelector('[data-mml-node="merror"]');if(er)throw new Error('LaTeX keliru: '+(er.getAttribute('title')||er.textContent||'').slice(0,80));
+ const ex=8,w=parseFloat(svg.getAttribute('width'))*ex,h=parseFloat(svg.getAttribute('height'))*ex;
+ svg.setAttribute('width',w.toFixed(2));svg.setAttribute('height',h.toFixed(2));svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.removeAttribute('style');
+ const str=new XMLSerializer().serializeToString(svg).replace(/currentColor/g,col);return{str,w,h};
+}
+async function texPng(tex,col){
+ const {str,w,h}=texSvg(tex,col),url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(str);
+ const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(new Error('Gagal menggambar rumus'));im.src=url});
+ const k=Math.min(6,2400/Math.max(w,h)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(w*k));cv.height=Math.max(1,Math.round(h*k));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+ let src;try{src=cv.toDataURL('image/png')}catch(e){src=url}return{src,w,h};
+}
+const cleanTex=t=>String(t||'').trim().replace(/^```[a-zA-Z]*\s*/,'').replace(/\s*```$/,'').trim().replace(/^\$\$([\s\S]*)\$\$$/,'$1').replace(/^\$([\s\S]*)\$$/,'$1').replace(/^\\\[([\s\S]*)\\\]$/,'$1').replace(/^\\\(([\s\S]*)\\\)$/,'$1').trim();
+const MATH_Q=`Ubah tulisan tangan matematika di gambar ini menjadi LaTeX.
+Aturan:
+- Salin PERSIS yang tertulis. Jangan menyelesaikan soal, jangan memperbaiki, jangan menambah apa pun.
+- Jawab HANYA kode LaTeX: tanpa $, tanpa \\[ \\], tanpa \`\`\`, tanpa penjelasan.
+- Kalau ada beberapa baris, pakai \\begin{aligned} ... \\\\ ... \\end{aligned} dan sejajarkan tanda = dengan &.
+- Kata biasa tulis dengan \\text{...}.`;
+async function aiOnce(b64,q){
+ const prov=aiProv(),c=aiCfg();
+ if(prov==='claude'){const bin=atob(b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const r=await AIB(q,{images:[new Blob([u8],{type:'image/jpeg'})],cache:false,modelTier:'default'});return r&&r.text||''}
+ if(prov==='gemini'){const r=await fetch(GEM_API+encodeURIComponent(c.gmodel||'gemini-3.8-flash')+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':c.gkey},body:JSON.stringify({contents:[{role:'user',parts:[{inline_data:{mime_type:'image/jpeg',data:b64}},{text:q}]}],generationConfig:{maxOutputTokens:4096}})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(gemErr(r.status,d));return(((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).filter(p=>p&&!p.thought&&typeof p.text==='string').map(p=>p.text).join(''))}
+ if(prov==='worker'){const r=await fetch(c.url,{method:'POST',headers:{'Content-Type':'application/json','X-NoteFlow-Code':c.code},body:JSON.stringify({model:c.model,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},{type:'text',text:q}]}]})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(r.status===401?'Kode akses ditolak server.':(d.error||('Server AI error '+r.status)));return d.text||''}
+ throw new Error('AI belum tersambung');
+}
+function mathOpen(){
+ if(!sel||!sel.items.length)return;
+ const pg=PG(),items=sel.items.slice(),box=selBox(),one=items.length===1&&items[0].tex?items[0]:null;
+ if(!one&&!aiOn()){toast('Sambungkan AI dulu untuk mengenali tulisan');aiSetup();return}
+ const st=items.find(i=>i.t==='s'&&i.k!=='hl'),raw=one?one.mc:(st?st.c:cfg.pen.cs[cfg.pen.ci]),col=DK(pg)&&(raw==='#1b1d22'||raw==='#000000')?'#eceef2':(raw||'#1b1d22');
+ const job={pg,items,box,one,col,mode:'replace',alive:true};
+ openSheet(`<h3>∑ ${one?'Edit rumus':'Jadi rumus'}</h3>
+ <div class="mxpv" aria-live="polite"><div class="aiload"><i></i><i></i><i></i>${one?'Memuat rumus…':'AI sedang membaca tulisanmu…'}</div></div>
+ <h4>LaTeX <small style="font-weight:500;color:var(--mut)">(boleh dikoreksi kalau ada yang salah baca)</small></h4>
+ <textarea id="mxT" rows="3" spellcheck="false" autocapitalize="off" placeholder="\\int \\frac{dx}{x+\\sqrt{x}}"></textarea>
+ <p class="aitest" id="mxE"></p>
+ ${one?'':'<div class="seg"><button data-mm="replace" aria-pressed="true">Ganti tulisan</button><button data-mm="below" aria-pressed="false">Taruh di bawahnya</button></div>'}
+ <div class="acts"><button class="sec" data-x>Batal</button><button class="pri" data-ok disabled>Sisipkan rumus</button></div>`,s=>{
+  const T=s.querySelector('#mxT'),PV=s.querySelector('.mxpv'),E=s.querySelector('#mxE'),OK=s.querySelector('[data-ok]');let tq=0,ready=false;
+  const show=()=>{if(!ready)return;const t=cleanTex(T.value);E.textContent='';E.className='aitest';if(!t){PV.innerHTML='<p class="mutp">Tulis LaTeX di bawah.</p>';OK.disabled=true;return}
+   try{const {str}=texSvg(t,'currentColor');PV.innerHTML=str;OK.disabled=false}catch(e){PV.innerHTML='';E.className='aitest bad';E.textContent=e.message;OK.disabled=true}};
+  T.oninput=()=>{clearTimeout(tq);tq=setTimeout(show,250)};
+  s.querySelector('[data-x]').onclick=()=>{job.alive=false;closeSheet()};
+  s.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{job.mode=b.dataset.mm;s.querySelectorAll('[data-mm]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  OK.onclick=async()=>{const t=cleanTex(T.value);if(!t)return;OK.disabled=true;try{await mathInsert(job,t);job.alive=false;closeSheet()}catch(e){E.className='aitest bad';E.textContent=e.message;OK.disabled=false}};
+  (async()=>{
+   const mj=loadMathJax();let tex=one?one.tex:'';
+   if(!one){try{const im=await aiCrop('sel'),r=await aiOnce(im.b64,MATH_Q);tex=cleanTex(r);if(!tex)throw new Error('AI tidak mengenali rumus di sini. Tulis LaTeX-nya sendiri, atau pilih bagian lain.')}catch(e){if(!job.alive)return;E.className='aitest bad';E.textContent=(e&&e.message)||'Gagal membaca tulisan.'}}
+   if(!job.alive)return;T.value=tex;
+   if(!(await mj)){if(!job.alive)return;PV.innerHTML='';E.className='aitest bad';E.textContent='Pembuat notasi matematika gagal dimuat. Cek internet lalu coba lagi.';return}
+   if(!job.alive)return;ready=true;show();if(!tex)T.focus();
+  })();
+ });
+}
+async function mathInsert(job,tex){
+ if(!(await loadMathJax()))throw new Error('Pembuat notasi matematika gagal dimuat.');
+ const {src,w,h}=await texPng(tex,job.col),pg=job.pg,b=job.box,bw=Math.max(40,b[2]-b[0]),bh=Math.max(24,b[3]-b[1]);
+ let f=Math.min(bw/w,bh/h);if(h*f<28)f=28/h;if(w*f>bw*1.6&&!job.one)f=Math.max(bw*1.6/w,24/h);
+ const iw=w*f,ih=h*f,x=b[0],y=job.mode==='below'?b[3]+12:b[1]+(bh-ih)/2;
+ pushHist();
+ const it={t:'i',x,y,w:iw,h:ih,src,tex,mc:job.col};
+ if(job.one){Object.assign(job.one,{src,tex,mc:job.col,w:iw,h:ih,y:job.one.y+(job.one.h-ih)/2});}
+ else{if(job.mode==='replace'){const s=new Set(job.items);pg.items=pg.items.filter(i=>!s.has(i))}pg.items.push(it)}
+ clearSel();touchPg(pg);redraw();toast(job.one?'Rumus diperbarui':'Rumus dibuat · pilih dengan laso lalu ∑ untuk mengedit');
 }
 
 /* ---------- ✂ Potong jadi gambar (slide TikTok/Instagram) ---------- */

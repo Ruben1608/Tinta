@@ -53,7 +53,17 @@ Paling gampang pakai laptop atau PC, tapi bisa juga dari tablet (buka github.com
 
 ---
 
-## Baru di v13: tambah warna pena
+## Baru di v14: ∑ Jadi rumus (tulisan tangan → notasi matematika)
+
+1. Lingkari rumus tulisan tanganmu dengan **laso**.
+2. Ketuk **∑ Jadi rumus** (tombol hijau). AI membaca tulisanmu dan menampilkan pratinjau notasinya (∫, pecahan, akar, limit, matriks, dll.).
+3. Kalau ada yang salah baca, koreksi kode LaTeX di bawah pratinjau — pratinjaunya ikut berubah.
+4. Pilih **Ganti tulisan** atau **Taruh di bawahnya**, lalu **Sisipkan rumus**.
+5. Mau mengubah rumus nanti? Lingkari rumusnya → **∑ Edit rumus**.
+
+Butuh AI yang sudah tersambung (Gemini gratis, server Claude, atau NoteFlow versi Claude). Warna rumus mengikuti warna tinta yang dilingkari.
+
+## v13: tambah warna pena
 
 - Di bilah atas (pena, bentuk, stabilo) ada tombol **+** setelah warna. Ketuk untuk menambah slot warna (maks. **8**), lalu pilih warnanya di jendela yang muncul.
 - Ketuk warna yang sedang aktif sekali lagi untuk menggantinya, atau **Hapus warna ini dari bilah**.
