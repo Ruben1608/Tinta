@@ -319,6 +319,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .aipset p{margin:0 0 10px;font-size:14px;line-height:1.5}
 .aipset .pri,.aipset .sec{width:100%;margin-top:6px}
 .sheet label.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:12px;line-height:1.45}.sheet label.chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--acc)}
+.aihr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.aihr>div{flex:1;min-width:0}.aihr b{display:block;font-size:15px}.aihr small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}.aihr span{font-size:12.5px;color:var(--mut);white-space:nowrap}.aihr span.ok{color:#12a37f;font-weight:600}.aihr .sec{height:38px;padding:0 14px;flex:none}
 .aitest{font-size:13.5px;margin:8px 0 0;min-height:1.2em}.aitest.ok{color:#12a37f}.aitest.bad{color:#d6303a}
 .aistat{font-size:13px;color:var(--mut);margin:10px 0 0;min-height:1.2em}
 .chk input{width:20px;height:20px;accent-color:var(--acc)}
@@ -1224,7 +1225,8 @@ Aturan:
 - Kalau ada beberapa baris, pakai \\begin{aligned} ... \\\\ ... \\end{aligned} dan sejajarkan tanda = dengan &.
 - Kata biasa tulis dengan \\text{...}.`;
 async function aiOnce(b64,q){
- const prov=aiProv(),c=aiCfg();
+ const prov=aiProvFor('math'),c=aiCfg();
+ if(prov==='ckey'){const r=await fetch(CK_API+'messages',{method:'POST',headers:ckHead(c.ckey),body:JSON.stringify({model:c.cmodel||'claude-haiku-5-5',max_tokens:4000,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},{type:'text',text:q}]}]})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(ckErr(r.status,d));return((d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join(''))}
  if(prov==='claude'){const bin=atob(b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const r=await AIB(q,{images:[new Blob([u8],{type:'image/jpeg'})],cache:false,modelTier:'default'});return r&&r.text||''}
  if(prov==='gemini'){const r=await gemFetch(c,':generateContent',{contents:[{role:'user',parts:[{inline_data:{mime_type:'image/jpeg',data:b64}},{text:q}]}],generationConfig:gemGen({...c,gfast:true},4096)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(gemErr(r.status,d));return(((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).filter(p=>p&&!p.thought&&typeof p.text==='string').map(p=>p.text).join(''))}
  if(prov==='worker'){const r=await fetch(c.url,{method:'POST',headers:{'Content-Type':'application/json','X-NoteFlow-Code':c.code},body:JSON.stringify({model:c.model,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},{type:'text',text:q}]}]})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(r.status===401?'Kode akses ditolak server.':(d.error||('Server AI error '+r.status)));return d.text||''}
@@ -1435,7 +1437,11 @@ let AIB=null;
 let AIBW=!!(window.claude&&typeof window.claude.use==='function');
 if(AIBW)window.claude.use('sample').then(async sm=>{if(!sm)return;try{const l=await sm.limits();if(l&&l.images)AIB=sm}catch(e){}}).catch(()=>{}).finally(()=>{AIBW=false;if(AIP)aipRender()});
 const aiGem=()=>{const c=aiCfg();return !!(c.gok&&c.gkey)};
-const aiProv=()=>{if(AIB)return 'claude';const c=aiCfg();if(c.prov==='worker'&&aiWk())return 'worker';if(aiGem())return 'gemini';if(aiWk())return 'worker';return null};
+const aiCk=()=>{const c=aiCfg();return !!(c.cok&&c.ckey)};
+/* Pilih AI per tugas: chat = AI Math (jelaskan…), math = ∑ Jadi rumus. */
+function aiProvFor(task){if(AIB)return 'claude';const c=aiCfg(),has={ckey:aiCk(),gemini:aiGem(),worker:aiWk()},pref=c['r_'+task]||(task==='chat'&&c.prov==='worker'?'worker':'');if(pref&&has[pref])return pref;
+ const order=task==='math'?['gemini','ckey','worker']:['ckey','gemini','worker'];return order.find(p=>has[p])||null}
+const aiProv=()=>aiProvFor('chat');
 const aiOn=()=>!!aiProv();
 const GEM_MODELS=[['gemini-3.8-flash','3.8 Flash','Gemini 3.8 Flash · paling pintar di versi gratis'],['gemini-3.5-flash-lite','3.5 Flash-Lite','Gemini 3.5 Flash-Lite · lebih ringan & cepat']];
 const GEM_API='https://generativelanguage.googleapis.com/v1beta/models/';
@@ -1557,9 +1563,9 @@ function aipRender(){
  let h=st.img?`<img class="aipcrop" src="${st.img.url}" alt="Bagian catatan yang akan dikirim">`:`<div class="aiload"><i></i><i></i><i></i>Menyiapkan gambar…</div>`;
  if(!on&&AIBW){h+=`<div class="aiload"><i></i><i></i><i></i>Menyambungkan AI Math ke akun Claude-mu…</div>`}
  else if(!on){
-  h+=`<div class="aipset"><p><b>AI Math belum tersambung.</b> Cara paling cepat: sambungkan <b>Gemini gratis</b> dari Google (± 3 menit, cukup tempel kunci).</p><button class="pri" data-p="setup">Sambungkan Gemini (gratis)</button><button class="sec" data-p="open">Buka NoteFlow di Claude</button><button class="sec" data-p="share">Kirim gambar ini ke aplikasi Claude</button></div>`;
+  h+=`<div class="aipset"><p><b>AI Math belum tersambung.</b> Cara paling cepat: sambungkan <b>Gemini gratis</b> dari Google (± 3 menit, cukup tempel kunci).</p><button class="pri" data-p="setup">Sambungkan Gemini (gratis)</button><button class="sec" data-p="ck">Pakai kunci Claude</button><button class="sec" data-p="open">Buka NoteFlow di Claude</button><button class="sec" data-p="share">Kirim gambar ini ke aplikasi Claude</button></div>`;
  }else{
-  if(!st.msgs.length)h+=`<div class="aipchips">${AIQ.map(([k,n])=>`<button data-q="${k}" ${st.img?'':'disabled'}>${n}</button>`).join('')}</div><p class="aipnote">Gambar di atas baru dikirim ke Claude saat kamu menekan tombol atau mengirim pertanyaan${AIB?' (lewat akun Claude-mu)':aiProv()==='gemini'?' (lewat Google Gemini)':' (lewat server AI-mu)'}.</p>`;
+  if(!st.msgs.length)h+=`<div class="aipchips">${AIQ.map(([k,n])=>`<button data-q="${k}" ${st.img?'':'disabled'}>${n}</button>`).join('')}</div><p class="aipnote">Gambar di atas baru dikirim ke Claude saat kamu menekan tombol atau mengirim pertanyaan${AIB?' (lewat akun Claude-mu)':aiProv()==='gemini'?' (lewat Google Gemini)':aiProv()==='ckey'?' (lewat Claude, kunci API-mu)':' (lewat server AI-mu)'}.</p>`;
   st.msgs.forEach((m,i)=>{
    if(m.role==='user')h+=`<div class="aimsg u">${esc(m.show)}</div>`;
    else h+=`<div class="aimsg a">${mdHtml(m.text)}${m.cut?'<p class="aipnote">Jawaban terpotong karena terlalu panjang. Minta “lanjutkan” kalau perlu.</p>':''}<div class="aact"><button data-ins="${i}">Sisipkan ke catatan</button><button data-cp="${i}">Salin</button></div></div>`;
@@ -1569,7 +1575,8 @@ function aipRender(){
   if(st.msgs.length&&!st.busy)h+=`<div class="aipchips" style="margin-top:4px">${[['lagi','Petunjuk berikutnya'],['sederhana','Lebih sederhana'],['contoh','Contoh lain']].map(([k,n])=>`<button data-f="${k}">${n}</button>`).join('')}</div>`;
  }
  b.innerHTML=h;
- b.querySelector('[data-p=setup]')?.addEventListener('click',()=>aiSetup());
+ b.querySelector('[data-p=setup]')?.addEventListener('click',()=>aiSetupGem());
+ b.querySelector('[data-p=ck]')?.addEventListener('click',()=>aiSetupClaude());
  b.querySelector('[data-p=open]')?.addEventListener('click',()=>window.open(NF_CLAUDE,'_blank','noopener'));
  b.querySelector('[data-p=share]')?.addEventListener('click',()=>{const s=st.src==='sel'&&sel;aipClose();aiSheet();if(!s&&AIS)AIS.src='pages'});
  b.querySelector('[data-p=retry]')?.addEventListener('click',()=>{st.err='';const last=st.msgs[st.msgs.length-1];if(last&&last.role==='user'){st.msgs.pop();aipSend(last.show,last.q)}else aipRender()});
@@ -1596,6 +1603,29 @@ async function aipSend(show,q){
    if(!r||!r.text)err='Claude tidak mengirim jawaban. Coba lagi.';
    else{await loadKatex();if(!AIP||AIP.gen!==my)return;st.msgs.push({role:'assistant',text:r.text,cut:!!r.truncated})}
   }catch(e){if(!AIP||AIP.gen!==my)return;err=e&&e.code==='not_granted'?'Izin AI belum diberikan. Ketuk Coba lagi lalu izinkan.':e&&e.code==='rate_limited'?'Batas pemakaian Claude-mu sedang penuh. Coba lagi beberapa saat lagi.':(e&&e.name==='AbortError'?'Terlalu lama menunggu jawaban. Coba lagi.':'AI Math gagal menjawab'+(e&&e.message?': '+e.message:'.')+' Coba lagi.')}
+  finally{clearTimeout(to)}
+  if(!AIP||AIP.gen!==my)return;
+  st.live='';st.busy=false;st.err=err;aipRender();return;
+ }
+ if(aiProv()==='ckey'){
+  st.live='';let tq=0,acc='',fin='',sErr='';
+  const live=t=>{if(!AIP||AIP.gen!==my)return;st.live=t;const n=performance.now();if(n-tq>120){tq=n;const el=st.el.querySelector('.aimsg.live');if(el){el.innerHTML=mdHtml(t);const b=st.el.querySelector('.aipb');b.scrollTop=b.scrollHeight}else aipRender()}};
+  try{
+   const r=await fetch(CK_API+'messages',{method:'POST',headers:ckHead(c.ckey),body:JSON.stringify({model:c.cmodel||'claude-haiku-5-5',max_tokens:8000,system:AI_SYS,messages:msgs,stream:true}),signal:ac.signal});
+   if(!r.ok){const d=await r.json().catch(()=>({}));err=ckErr(r.status,d)}
+   else{
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+    const eat=line=>{line=line.trim();if(!line.startsWith('data:'))return;let d;try{d=JSON.parse(line.slice(5))}catch(e){return}
+     if(d.type==='content_block_delta'&&d.delta&&d.delta.type==='text_delta'){acc+=d.delta.text;live(acc)}
+     else if(d.type==='message_delta'&&d.delta&&d.delta.stop_reason)fin=d.delta.stop_reason;
+     else if(d.type==='error')sErr=(d.error&&d.error.message)||'Claude error'};
+    for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let k;while((k=buf.indexOf('\n'))>=0){eat(buf.slice(0,k));buf=buf.slice(k+1)}}
+    eat(buf);
+    if(!AIP||AIP.gen!==my)return;
+    if(!acc.trim())err=sErr?(/overload/i.test(sErr)?'Server Claude sedang sibuk. Coba lagi sebentar lagi.':sErr):'Claude tidak mengirim jawaban. Coba lagi.';
+    else{await loadKatex();if(!AIP||AIP.gen!==my)return;st.msgs.push({role:'assistant',text:acc,cut:fin==='max_tokens'})}
+   }
+  }catch(e){if(!AIP||AIP.gen!==my)return;err=e.name==='AbortError'?'Terlalu lama menunggu jawaban. Coba lagi.':(navigator.onLine===false?'Kamu sedang offline. AI Math butuh internet.':'Tidak bisa menghubungi Claude. Cek internet lalu coba lagi.')}
   finally{clearTimeout(to)}
   if(!AIP||AIP.gen!==my)return;
   st.live='';st.busy=false;st.err=err;aipRender();return;
@@ -1637,10 +1667,54 @@ async function aipSend(show,q){
  if(!AIP||AIP.gen!==my)return;
  st.busy=false;st.err=err;aipRender();
 }
+/* ---------- Claude langsung dengan kunci API (BYOK) ---------- */
+const CK_API='https://api.anthropic.com/v1/';
+const CK_MODELS=[['claude-haiku-5-5','Haiku 5.5','Claude Haiku 5.5 · cepat & murah ($0,10 / $0,50 per 1 jt token)'],['claude-sonnet-5-5','Sonnet 5.5','Claude Sonnet 5.5 · lebih tajam, lebih mahal ($2 / $10 per 1 jt token)']];
+const ckHead=k=>({'x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true','content-type':'application/json'});
+function ckErr(status,d){const m=(d&&d.error&&d.error.message)||'';
+ if(status===401)return 'Kunci Claude tidak valid. Cek lagi di Pengaturan AI.';
+ if(status===400&&/credit|balance|billing/i.test(m))return 'Kredit API Claude habis atau belum diisi. Isi di platform.claude.com → Billing.';
+ if(status===403)return 'Kunci Claude tidak punya izin untuk ini.';
+ if(status===404)return 'Model Claude ini tidak tersedia untuk kuncimu. Ganti model di Pengaturan AI.';
+ if(status===429)return 'Terlalu banyak permintaan ke Claude. Tunggu sebentar lalu coba lagi.';
+ if(status===529||status>=500)return 'Server Claude sedang sibuk. Coba lagi sebentar lagi.';
+ return 'Claude error '+status+(m?': '+m:'')}
+function aiSetupClaude(){
+ const c=aiCfg(),cm=c.cmodel||'claude-haiku-5-5';
+ openSheet(`<h3>✦ Claude (kunci API)</h3><p class="mutp">Buat kunci di <b>platform.claude.com</b> → <b>API Keys</b> → <b>Create Key</b> (isi kredit dulu di <b>Billing</b>, minimal $5). Tempel di sini. Kunci hanya tersimpan di perangkat ini.</p>
+ <h4>Kunci API Claude</h4><input type="password" autocomplete="off" id="cK" placeholder="sk-ant-…" value="${esc(c.ckey||'')}" autocapitalize="off" spellcheck="false">
+ <h4>Model</h4><div class="seg">${CK_MODELS.map(([k,n])=>`<button data-cm="${k}" aria-pressed="${cm===k}">${n}</button>`).join('')}</div><p class="mutp" id="cMd" style="font-size:12.5px;margin-top:6px">${CK_MODELS.find(m=>m[0]===cm)?.[2]||''}</p>
+ <label class="chk"><input type="checkbox" id="cOk" ${c.cok?'checked':''}><span>Aku paham: bagian catatan yang kupilih dikirim ke Claude (Anthropic) saat aku bertanya, biayanya ditagih ke akun API-ku, dan siapa pun yang memegang perangkat ini bisa melihat kuncinya. Kalau perangkat hilang, aku akan menghapus kunci ini di platform.claude.com.</span></label>
+ <p class="aitest" id="cT"></p>
+ <div class="acts" style="flex-wrap:wrap"><button class="sec" data-off ${c.ckey?'':'hidden'}>Hapus kunci</button><button class="sec" data-test>Tes kunci</button><button class="pri" data-save>Simpan</button></div>`,s=>{
+  let model=cm;const T=s.querySelector('#cT'),key=()=>s.querySelector('#cK').value.trim();
+  s.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{model=b.dataset.cm;s.querySelectorAll('[data-cm]').forEach(x=>x.setAttribute('aria-pressed',x===b));s.querySelector('#cMd').textContent=CK_MODELS.find(m=>m[0]===model)[2]});
+  s.querySelector('[data-test]').onclick=async()=>{const k=key();if(k.length<20){T.className='aitest bad';T.textContent='Tempel kunci Claude dulu.';return}T.className='aitest';T.textContent='Mengecek kunci…';
+   try{const r=await fetch(CK_API+'models/'+encodeURIComponent(model),{headers:ckHead(k)});const d=await r.json().catch(()=>({}));
+    if(r.ok){T.className='aitest ok';T.textContent='Kunci berfungsi ✓ · '+(d.display_name||model)}else{T.className='aitest bad';T.textContent=ckErr(r.status,d)}}
+   catch(e){T.className='aitest bad';T.textContent='Tidak bisa menghubungi Claude. Cek internet.'}};
+  s.querySelector('[data-save]').onclick=()=>{const k=key();if(k.length<20){T.className='aitest bad';T.textContent='Tempel kunci Claude dulu.';return}if(!s.querySelector('#cOk').checked){T.className='aitest bad';T.textContent='Centang persetujuan dulu.';return}lsSet(AIK,{...aiCfg(),ckey:k,cmodel:model,cok:true});closeSheet();toast('Claude tersambung');if(AIP)aipRender();setTimeout(aiSetup,80)};
+  s.querySelector('[data-off]').onclick=()=>{lsSet(AIK,{...aiCfg(),ckey:'',cok:false});closeSheet();toast('Kunci Claude dihapus');if(AIP)aipRender()};
+ })}
+const PROV_N={gemini:'Gemini',ckey:'Claude',worker:'Server Claude'};
+function aiHub(){
+ const c=aiCfg(),av=['ckey','gemini','worker'].filter(p=>p==='ckey'?aiCk():p==='gemini'?aiGem():aiWk());
+ const row=(id,t,sub,on)=>`<div class="aihr"><div><b>${t}</b><small>${sub}</small></div><span class="${on?'ok':''}">${on?'Tersambung ✓':'Belum'}</span><button class="sec" data-set="${id}">${on?'Ubah':'Atur'}</button></div>`;
+ const pick=(task,label)=>av.length<2?'':`<h4>${label}</h4><div class="seg">${av.map(p=>`<button data-rt="${task}" data-pv="${p}" aria-pressed="${aiProvFor(task)===p}">${PROV_N[p]}</button>`).join('')}</div>`;
+ openSheet(`<h3>✦ Pengaturan AI</h3>
+ ${row('gemini','Gemini (Google)','Gratis · cocok untuk ∑ Jadi rumus',aiGem())}
+ ${row('ckey','Claude (Anthropic)','Kunci API berbayar · penjelasan lebih tajam',aiCk())}
+ ${row('worker','Server Claude sendiri','Lanjutan · Cloudflare Worker',aiWk())}
+ ${pick('chat','✦ AI Math (jelaskan, petunjuk, periksa) pakai')}${pick('math','∑ Jadi rumus pakai')}
+ <div class="acts"><button class="pri" data-x>Selesai</button></div>`,s=>{
+  s.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const k=b.dataset.set;closeSheet();setTimeout(k==='gemini'?aiSetupGem:k==='ckey'?aiSetupClaude:aiSetupWorker,60)});
+  s.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{lsSet(AIK,{...aiCfg(),['r_'+b.dataset.rt]:b.dataset.pv});s.querySelectorAll(`[data-rt="${b.dataset.rt}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));if(AIP)aipRender()});
+  s.querySelector('[data-x]').onclick=closeSheet;
+ })}
 function aiSetup(){
  const c=aiCfg();
  if(AIB){openSheet(`<h3>✦ Pengaturan AI Math</h3><p class="mutp">Tersambung lewat akun Claude-mu ✓ Tidak perlu server atau kunci API. Pemakaiannya ikut batas paket Claude-mu.</p><h4>Mode</h4><div class="seg"><button data-m="claude-haiku-5-5" aria-pressed="${c.model!=='claude-sonnet-5-5'}">Cepat</button><button data-m="claude-sonnet-5-5" aria-pressed="${c.model==='claude-sonnet-5-5'}">Teliti</button></div><p class="mutp" style="font-size:12.5px;margin-top:6px">Teliti memakai model yang lebih kuat untuk soal sulit, tapi lebih lama dan lebih cepat menghabiskan batas pemakaian.</p><div class="acts"><button class="pri" data-save>Simpan</button></div>`,s=>{let model=c.model;s.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{model=b.dataset.m;s.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b))});s.querySelector('[data-save]').onclick=()=>{lsSet(AIK,{...c,model});closeSheet();toast('Pengaturan AI Math disimpan')}});return}
- aiSetupGem()}
+ aiHub()}
 function aiSetupGem(){
  const c=aiCfg(),gm=c.gmodel||'gemini-3.8-flash';
  openSheet(`<h3>✦ AI Math · Gemini gratis</h3><p class="mutp">Ambil kunci gratis di <b>aistudio.google.com</b> → <b>Get API key</b> → <b>Create API key</b>, lalu tempel di sini. Kunci hanya tersimpan di perangkat ini.</p>
@@ -1650,16 +1724,15 @@ function aiSetupGem(){
  <label class="chk"><input type="checkbox" id="gOk" ${c.gok?'checked':''}><span>Aku paham: bagian catatan yang kupilih dikirim ke Google Gemini saat aku bertanya, dan di versi gratis Google boleh memakainya untuk meningkatkan produknya. Aku tidak akan memilih catatan pribadi.</span></label>
  <p class="aitest" id="gT"></p>
  <div class="acts" style="flex-wrap:wrap"><button class="sec" data-off ${c.gkey?'':'hidden'}>Hapus kunci</button><button class="sec" data-test>Tes kunci</button><button class="pri" data-save>Simpan</button></div>
- <p class="mutp" style="font-size:13px;margin-top:14px">Punya server Claude sendiri? <a href="#" data-wk style="color:var(--acc);font-weight:600">Pakai server Claude</a></p>`,s=>{
+ `,s=>{
   let model=gm,fast=c.gfast!==false;const T=s.querySelector('#gT'),key=()=>s.querySelector('#gK').value.trim();
   s.querySelectorAll('[data-gf]').forEach(b=>b.onclick=()=>{fast=b.dataset.gf==='1';s.querySelectorAll('[data-gf]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   s.querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>{model=b.dataset.gm;s.querySelectorAll('[data-gm]').forEach(x=>x.setAttribute('aria-pressed',x===b));s.querySelector('#gMd').textContent=GEM_MODELS.find(m=>m[0]===model)[2]});
-  s.querySelector('[data-wk]').onclick=e=>{e.preventDefault();closeSheet();setTimeout(aiSetupWorker,60)};
   s.querySelector('[data-test]').onclick=async()=>{const k=key();if(k.length<20){T.className='aitest bad';T.textContent='Tempel kunci Gemini dulu.';return}T.className='aitest';T.textContent='Mengecek kunci…';
    try{const r=await fetch(GEM_API+encodeURIComponent(model),{headers:{'x-goog-api-key':k}});const d=await r.json().catch(()=>({}));
     if(r.ok){T.className='aitest ok';T.textContent='Kunci berfungsi ✓ · '+(d.displayName||model)}else{T.className='aitest bad';T.textContent=gemErr(r.status,d)}}
    catch(e){T.className='aitest bad';T.textContent='Tidak bisa menghubungi Google. Cek internet.'}};
-  s.querySelector('[data-save]').onclick=()=>{const k=key();if(k.length<20){T.className='aitest bad';T.textContent='Tempel kunci Gemini dulu.';return}if(!s.querySelector('#gOk').checked){T.className='aitest bad';T.textContent='Centang persetujuan dulu.';return}lsSet(AIK,{...aiCfg(),gkey:k,gmodel:model,gfast:fast,gnothink:false,gok:true,prov:'gemini'});closeSheet();toast('AI Math tersambung ke Gemini');if(AIP)aipRender()};
+  s.querySelector('[data-save]').onclick=()=>{const k=key();if(k.length<20){T.className='aitest bad';T.textContent='Tempel kunci Gemini dulu.';return}if(!s.querySelector('#gOk').checked){T.className='aitest bad';T.textContent='Centang persetujuan dulu.';return}lsSet(AIK,{...aiCfg(),gkey:k,gmodel:model,gfast:fast,gnothink:false,gok:true});closeSheet();toast('AI Math tersambung ke Gemini');if(AIP)aipRender();setTimeout(aiSetup,80)};
   s.querySelector('[data-off]').onclick=()=>{lsSet(AIK,{...aiCfg(),gkey:'',gok:false,prov:aiWk()?'worker':''});closeSheet();toast('Kunci Gemini dihapus');if(AIP)aipRender()};
  })}
 function aiSetupWorker(){

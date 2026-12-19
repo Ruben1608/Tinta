@@ -53,7 +53,15 @@ Paling gampang pakai laptop atau PC, tapi bisa juga dari tablet (buka github.com
 
 ---
 
-## Baru di v15: AI lebih cepat
+## Baru di v16: Claude + Gemini sekaligus
+
+- **⋯ → Pengaturan AI** sekarang berisi daftar AI: **Gemini** (gratis), **Claude** (kunci API), dan **Server Claude** (lanjutan).
+- **Claude dengan kunci API**: buat kunci di platform.claude.com → API Keys (isi kredit dulu di Billing, minimal $5) → tempel di **Claude (Anthropic) → Atur** → **Tes kunci** → centang → **Simpan**. Tidak perlu Cloudflare.
+  - Model **Haiku 5.5** (cepat & murah, $0,10 / $0,50 per 1 juta token) atau **Sonnet 5.5** (lebih tajam, $2 / $10).
+  - Kunci hanya tersimpan di perangkat ini. Jangan kirim kunci ke siapa pun. Kalau perangkat hilang, hapus kuncinya di platform.claude.com.
+- Pilih AI per fitur: **✦ AI Math** (jelaskan, petunjuk, periksa) bawaannya **Claude**, **∑ Jadi rumus** bawaannya **Gemini** (cepat & gratis). Bisa diganti di Pengaturan AI.
+
+## v15: AI lebih cepat
 
 - **Mode Cepat** (bawaan) untuk Gemini: AI berpikir lebih singkat, jadi jawaban muncul jauh lebih cepat. Bisa diganti ke **Teliti** di **⋯ → Pengaturan AI** untuk soal sulit.
 - Gambar catatan yang dikirim ke AI dibuat lebih ringan supaya cepat terkirim, tapi tetap jelas terbaca.
