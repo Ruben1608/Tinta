@@ -53,7 +53,20 @@ Paling gampang pakai laptop atau PC, tapi bisa juga dari tablet (buka github.com
 
 ---
 
-## Baru di v10: ✦ AI Math gratis pakai Gemini
+## Baru di v12: ✂ Potong jadi gambar + kertas hitam
+
+**Potong jadi gambar (buat slide TikTok/Instagram)**
+1. Buka buku → menu **⋯ → Potong jadi gambar (slide)**.
+2. Seret stylus di atas catatan untuk memotong satu bagian (jari tetap untuk geser & zoom). Ulangi untuk bagian berikutnya — tiap potongan diberi nomor urut slide.
+3. **Lebar penuh** (nyala) = potongan selalu selebar halaman, seperti slide catatan di TikTok. Matikan untuk memotong kotak bebas.
+4. **+ Halaman ini** = tambahkan satu halaman utuh (cocok untuk slide pembuka).
+5. **Bagikan** = kirim semua gambar sekaligus (pilih TikTok di daftar bagikan) · **Simpan** = unduh ke galeri. Resolusinya tajam (± 2460 px lebar).
+
+**Semua halaman sebagai gambar**: menu **⋯ → Semua halaman sebagai gambar**.
+
+**Kertas hitam + ukuran kotak**: menu **⋯ → Template & warna kertas** → pilih **Kotak**, warna **Hitam**, lalu ukuran kotak **Kecil / Sedang / Besar**. Garis grid di kertas hitam dibuat lebih jelas. Tips: pilih kotak **Besar** supaya satu baris tulisan pas satu kotak.
+
+## v10: ✦ AI Math gratis pakai Gemini
 
 AI Math sekarang bisa langsung jalan di NoteFlow yang terpasang di tablet, **gratis**, pakai Google Gemini:
 
