@@ -53,7 +53,13 @@ Paling gampang pakai laptop atau PC, tapi bisa juga dari tablet (buka github.com
 
 ---
 
-## Baru di v14: ∑ Jadi rumus (tulisan tangan → notasi matematika)
+## Baru di v15: AI lebih cepat
+
+- **Mode Cepat** (bawaan) untuk Gemini: AI berpikir lebih singkat, jadi jawaban muncul jauh lebih cepat. Bisa diganti ke **Teliti** di **⋯ → Pengaturan AI** untuk soal sulit.
+- Gambar catatan yang dikirim ke AI dibuat lebih ringan supaya cepat terkirim, tapi tetap jelas terbaca.
+- Paling cepat: pilih model **3.5 Flash-Lite** di Pengaturan AI.
+
+## v14: ∑ Jadi rumus (tulisan tangan → notasi matematika)
 
 1. Lingkari rumus tulisan tanganmu dengan **laso**.
 2. Ketuk **∑ Jadi rumus** (tombol hijau). AI membaca tulisanmu dan menampilkan pratinjau notasinya (∫, pecahan, akar, limit, matriks, dll.).
