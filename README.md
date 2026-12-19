@@ -53,7 +53,13 @@ Paling gampang pakai laptop atau PC, tapi bisa juga dari tablet (buka github.com
 
 ---
 
-## Baru di v17: jawaban AI lebih cepat, tetap benar
+## Baru di v18: ∑ Jadi rumus lebih kilat
+
+- **Mode Kilat** (bawaan): menyalin rumus memakai model ringan (Gemini 3.5 Flash-Lite dengan berpikir minimal, atau Claude Haiku), karena tugasnya cuma menyalin, bukan menyelesaikan. Ganti ke **Teliti** di **⋯ → Pengaturan AI** kalau tulisanmu sering salah dibaca.
+- Pembuat notasi rumus (± 680 KB) sekarang **diunduh duluan** begitu kamu melingkari sesuatu, jadi tidak menunggu lagi saat menekan ∑.
+- Gambar yang dikirim untuk rumus lebih kecil (cukup untuk dibaca), dan ada **penghitung detik** saat AI membaca.
+
+## v17: jawaban AI lebih cepat, tetap benar
 
 - AI diminta menjawab **ringkas tapi langkahnya tetap lengkap** (tanpa pembuka, tanpa mengulang soal), dan **mengecek ulang hitungannya** sebelum menulis hasil. Jawaban lebih pendek = selesai lebih cepat.
 - Saat menunggu, jendela AI menampilkan **berapa detik** AI sudah berpikir.
