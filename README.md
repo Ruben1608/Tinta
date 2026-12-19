@@ -53,7 +53,13 @@ Paling gampang pakai laptop atau PC, tapi bisa juga dari tablet (buka github.com
 
 ---
 
-## Baru di v12: ✂ Potong jadi gambar + kertas hitam
+## Baru di v13: tambah warna pena
+
+- Di bilah atas (pena, bentuk, stabilo) ada tombol **+** setelah warna. Ketuk untuk menambah slot warna (maks. **8**), lalu pilih warnanya di jendela yang muncul.
+- Ketuk warna yang sedang aktif sekali lagi untuk menggantinya, atau **Hapus warna ini dari bilah**.
+- Slot warna tersimpan, jadi tidak perlu diatur ulang.
+
+## v12: ✂ Potong jadi gambar + kertas hitam
 
 **Potong jadi gambar (buat slide TikTok/Instagram)**
 1. Buka buku → menu **⋯ → Potong jadi gambar (slide)**.
